@@ -81,7 +81,6 @@ export const ContactForm: React.FC = () => {
         }
       }
     } catch {
-      // Network failure fallback: store locally and mark sent
       try {
         const stored = JSON.parse(localStorage.getItem('little_flowers_messages') || '[]');
         stored.push({
@@ -102,18 +101,21 @@ export const ContactForm: React.FC = () => {
     }
   };
 
+  const inputBaseClass =
+    'w-full px-4 py-3 rounded-xl border text-sm font-body bg-surface-elevated text-fg placeholder:text-fg-muted focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-accent/60 transition-colors';
+
   if (isSent) {
     return (
       <div
         role="region"
         aria-live="polite"
-        className="bg-white rounded-3xl p-8 border border-charcoal/10 shadow-lg text-center animate-in fade-in duration-300"
+        className="bg-surface rounded-3xl p-8 border border-line shadow-lg text-center animate-in fade-in duration-300"
       >
-        <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-4" />
-        <h4 className="font-heading font-bold text-xl text-charcoal mb-2">
+        <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-4" />
+        <h4 className="font-heading font-bold text-xl text-fg mb-2">
           {isSinhala ? 'ස්තූතියි! ඔබේ පණිවිඩය ලැබිණි.' : 'Thank you! Your message has been received.'}
         </h4>
-        <p className="font-body text-charcoal-light text-sm mb-6">
+        <p className="font-body text-fg-secondary text-sm mb-6">
           {isSinhala
             ? 'අපගේ ප්‍රධාන ආචාරිණිය හෝ කාර්ය මණ්ඩලය ඉක්මනින් ඔබ අමතනු ඇත.'
             : 'Our preschool team will review your enquiry and respond to you promptly.'}
@@ -128,7 +130,7 @@ export const ContactForm: React.FC = () => {
             setServerError(null);
             setIsSent(false);
           }}
-          className="px-6 py-3 rounded-full bg-cream text-charcoal font-heading font-bold text-sm hover:bg-cream-100 transition-colors min-h-[44px]"
+          className="px-6 py-3 rounded-full bg-surface-elevated text-fg border border-line font-heading font-bold text-sm hover:bg-canvas-alt transition-colors min-h-[44px]"
         >
           {isSinhala ? 'තවත් පණිවිඩයක් එවන්න' : 'Send Another Message'}
         </button>
@@ -140,22 +142,22 @@ export const ContactForm: React.FC = () => {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white rounded-3xl p-6 sm:p-8 border border-charcoal/10 shadow-lg space-y-5"
+      className="bg-surface rounded-3xl p-6 sm:p-8 border border-line shadow-lg space-y-5 transition-colors"
       aria-label={isSinhala ? 'සම්බන්ධතා පණිවිඩ පෝරමය' : 'Contact Message Form'}
     >
       {serverError && (
         <div
           role="alert"
-          className="p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex items-start gap-2.5"
+          className="p-3.5 rounded-2xl bg-red-500/10 border border-red-400/50 text-red-600 dark:text-red-300 text-xs sm:text-sm flex items-start gap-2.5"
         >
-          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-500" />
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{serverError}</span>
         </div>
       )}
 
       <div>
-        <label htmlFor="contact-name" className="block text-xs font-heading font-bold text-charcoal uppercase tracking-wider mb-1.5">
-          {isSinhala ? 'ඔබගේ නම' : 'Your Name'} <span className="text-coral">*</span>
+        <label htmlFor="contact-name" className="block text-xs font-heading font-bold text-fg uppercase tracking-wider mb-1.5">
+          {isSinhala ? 'ඔබගේ නම' : 'Your Name'} <span className="text-brand-cta">*</span>
         </label>
         <input
           id="contact-name"
@@ -168,12 +170,12 @@ export const ContactForm: React.FC = () => {
           placeholder={isSinhala ? 'උදා: නිමල් සිල්වා' : 'e.g. Nimal Silva'}
           aria-invalid={!!errors.name}
           aria-describedby={errors.name ? 'contact-name-error' : undefined}
-          className={`w-full px-4 py-3 rounded-xl border text-sm font-body bg-cream-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral/40 ${
-            errors.name ? 'border-red-400 bg-red-50/30' : 'border-charcoal/15'
+          className={`${inputBaseClass} ${
+            errors.name ? 'border-red-500/80' : 'border-line'
           }`}
         />
         {errors.name && (
-          <p id="contact-name-error" className="mt-1 text-xs text-red-500 flex items-center gap-1 font-medium">
+          <p id="contact-name-error" className="mt-1 text-xs text-red-600 dark:text-red-400 flex items-center gap-1 font-medium">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
             <span>{errors.name}</span>
           </p>
@@ -182,8 +184,8 @@ export const ContactForm: React.FC = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="contact-phone" className="block text-xs font-heading font-bold text-charcoal uppercase tracking-wider mb-1.5">
-            {isSinhala ? 'දුරකථන අංකය' : 'Phone Number'} <span className="text-coral">*</span>
+          <label htmlFor="contact-phone" className="block text-xs font-heading font-bold text-fg uppercase tracking-wider mb-1.5">
+            {isSinhala ? 'දුරකථන අංකය' : 'Phone Number'} <span className="text-brand-cta">*</span>
           </label>
           <input
             id="contact-phone"
@@ -196,12 +198,12 @@ export const ContactForm: React.FC = () => {
             placeholder="071 960 6126"
             aria-invalid={!!errors.phone}
             aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
-            className={`w-full px-4 py-3 rounded-xl border text-sm font-body bg-cream-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral/40 ${
-              errors.phone ? 'border-red-400 bg-red-50/30' : 'border-charcoal/15'
+            className={`${inputBaseClass} ${
+              errors.phone ? 'border-red-500/80' : 'border-line'
             }`}
           />
           {errors.phone && (
-            <p id="contact-phone-error" className="mt-1 text-xs text-red-500 flex items-center gap-1 font-medium">
+            <p id="contact-phone-error" className="mt-1 text-xs text-red-600 dark:text-red-400 flex items-center gap-1 font-medium">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{errors.phone}</span>
             </p>
@@ -209,7 +211,7 @@ export const ContactForm: React.FC = () => {
         </div>
 
         <div>
-          <label htmlFor="contact-subject" className="block text-xs font-heading font-bold text-charcoal uppercase tracking-wider mb-1.5">
+          <label htmlFor="contact-subject" className="block text-xs font-heading font-bold text-fg uppercase tracking-wider mb-1.5">
             {isSinhala ? 'මාතෘකාව' : 'Subject'}
           </label>
           <input
@@ -219,14 +221,14 @@ export const ContactForm: React.FC = () => {
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder={isSinhala ? 'ඇතුළත් කිරීම් / විමසීම්' : 'Admissions / General Inquiry'}
-            className="w-full px-4 py-3 rounded-xl border border-charcoal/15 text-sm font-body bg-cream-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral/40"
+            className={`${inputBaseClass} border-line`}
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-xs font-heading font-bold text-charcoal uppercase tracking-wider mb-1.5">
-          {isSinhala ? 'පණිවිඩය' : 'Message'} <span className="text-coral">*</span>
+        <label htmlFor="contact-message" className="block text-xs font-heading font-bold text-fg uppercase tracking-wider mb-1.5">
+          {isSinhala ? 'පණිවිඩය' : 'Message'} <span className="text-brand-cta">*</span>
         </label>
         <textarea
           id="contact-message"
@@ -238,12 +240,12 @@ export const ContactForm: React.FC = () => {
           placeholder={isSinhala ? 'ඔබට දැනගැනීමට අවශ්‍ය කරුණු මෙහි ලියන්න...' : 'Write your question or request here...'}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? 'contact-message-error' : undefined}
-          className={`w-full px-4 py-3 rounded-xl border text-sm font-body bg-cream-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral/40 resize-none ${
-            errors.message ? 'border-red-400 bg-red-50/30' : 'border-charcoal/15'
+          className={`${inputBaseClass} resize-none ${
+            errors.message ? 'border-red-500/80' : 'border-line'
           }`}
         />
         {errors.message && (
-          <p id="contact-message-error" className="mt-1 text-xs text-red-500 flex items-center gap-1 font-medium">
+          <p id="contact-message-error" className="mt-1 text-xs text-red-600 dark:text-red-400 flex items-center gap-1 font-medium">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
             <span>{errors.message}</span>
           </p>
@@ -253,7 +255,7 @@ export const ContactForm: React.FC = () => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-3.5 rounded-full bg-coral hover:bg-coral-dark text-white font-heading font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 min-h-[46px] disabled:opacity-70 disabled:cursor-not-allowed"
+        className="w-full py-3.5 rounded-full bg-brand-cta hover:bg-brand-cta-hover text-white font-heading font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 min-h-[46px] disabled:opacity-70 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
       >
         <Send className="w-4 h-4" />
         <span>{isSubmitting ? (isSinhala ? 'යොමු කරමින්...' : 'Sending...') : (isSinhala ? 'පණිවිඩය එවන්න' : 'Send Message')}</span>
@@ -264,7 +266,7 @@ export const ContactForm: React.FC = () => {
           href={schoolInfo.contact.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-xs font-heading font-bold text-emerald-700 hover:underline min-h-[36px]"
+          className="inline-flex items-center gap-2 text-xs font-heading font-bold text-emerald-600 dark:text-emerald-400 hover:underline min-h-[36px]"
         >
           <MessageCircle className="w-4 h-4" />
           <span>{isSinhala ? 'හෝ WhatsApp මගින් ඉක්මනින් පණිවිඩයක් එවන්න' : 'Or chat with us instantly on WhatsApp'}</span>

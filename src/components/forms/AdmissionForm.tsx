@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Send, CheckCircle2, AlertCircle, Phone, MessageCircle, Mail, RotateCcw } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Phone, MessageCircle, Mail, RotateCcw, Lock } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { AdmissionFormValues } from '@/types';
 
@@ -83,7 +83,6 @@ export const AdmissionForm: React.FC = () => {
 
       if (res.ok && data.success) {
         setSubmissionId(data.referenceId || `ENQ-${Date.now().toString().slice(-6)}`);
-        // Also persist locally for parent reference
         try {
           const stored = JSON.parse(localStorage.getItem('little_flowers_enquiries') || '[]');
           stored.push({
@@ -97,7 +96,6 @@ export const AdmissionForm: React.FC = () => {
         }
         setIsSubmitted(true);
       } else {
-        // Fallback for offline or rate limit
         if (res.status === 429) {
           setServerError(
             isSinhala
@@ -109,7 +107,6 @@ export const AdmissionForm: React.FC = () => {
         }
       }
     } catch {
-      // Network failure fallback: still record locally and allow user to submit via WhatsApp
       const fallbackId = `ENQ-${Date.now().toString().slice(-6)}`;
       setSubmissionId(fallbackId);
       try {
@@ -145,34 +142,37 @@ export const AdmissionForm: React.FC = () => {
     setIsSubmitted(false);
   };
 
+  const inputBaseClass =
+    'w-full px-4 py-3 rounded-2xl border text-sm font-body bg-surface-elevated text-fg placeholder:text-fg-muted focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-accent/60 transition-all';
+
   if (isSubmitted) {
     return (
       <div
         role="region"
         aria-live="polite"
-        className="bg-white rounded-4xl p-8 sm:p-10 border border-charcoal/10 shadow-xl text-center max-w-2xl mx-auto animate-in fade-in zoom-in-95 duration-300"
+        className="bg-surface rounded-4xl p-8 sm:p-10 border border-line shadow-xl text-center max-w-2xl mx-auto animate-in fade-in zoom-in-95 duration-300"
       >
-        <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-6">
+        <div className="w-16 h-16 rounded-full bg-pastel-mint text-brand flex items-center justify-center mx-auto mb-6">
           <CheckCircle2 className="w-10 h-10" />
         </div>
 
-        <span className="inline-block px-3 py-1 rounded-full bg-cream text-charcoal-muted text-xs font-mono font-bold mb-3">
+        <span className="inline-block px-3 py-1 rounded-full bg-surface-elevated border border-line text-fg-muted text-xs font-mono font-bold mb-3">
           Reference: {submissionId}
         </span>
 
-        <h3 className="text-2xl sm:text-3xl font-heading font-bold text-charcoal mb-4">
+        <h3 className="text-2xl sm:text-3xl font-heading font-bold text-fg mb-4">
           {f.successTitle}
         </h3>
 
-        <p className="text-charcoal-light font-body text-base leading-relaxed mb-6">
+        <p className="text-fg-secondary font-body text-base leading-relaxed mb-6">
           {f.successMessage}
         </p>
 
-        <div className="p-4 rounded-2xl bg-cream-50 border border-charcoal/5 text-left text-xs sm:text-sm space-y-1.5 mb-8">
-          <div><strong className="text-charcoal">{isSinhala ? 'දෙමාපිය නම:' : 'Parent Name:'}</strong> {values.parentName}</div>
-          <div><strong className="text-charcoal">{isSinhala ? 'දුරකථන අංකය:' : 'Contact:'}</strong> {values.contactNumber}</div>
-          {values.childName && <div><strong className="text-charcoal">{isSinhala ? 'දරුවාගේ නම:' : 'Child:'}</strong> {values.childName}</div>}
-          <div><strong className="text-charcoal">{isSinhala ? 'වසර:' : 'Admission Year:'}</strong> {values.desiredYear}</div>
+        <div className="p-4 rounded-2xl bg-surface-elevated border border-line text-left text-xs sm:text-sm space-y-1.5 mb-8 text-fg-secondary">
+          <div><strong className="text-fg">{isSinhala ? 'දෙමාපිය නම:' : 'Parent Name:'}</strong> {values.parentName}</div>
+          <div><strong className="text-fg">{isSinhala ? 'දුරකථන අංකය:' : 'Contact:'}</strong> {values.contactNumber}</div>
+          {values.childName && <div><strong className="text-fg">{isSinhala ? 'දරුවාගේ නම:' : 'Child:'}</strong> {values.childName}</div>}
+          <div><strong className="text-fg">{isSinhala ? 'වසර:' : 'Admission Year:'}</strong> {values.desiredYear}</div>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
@@ -191,7 +191,7 @@ export const AdmissionForm: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-cream text-charcoal hover:bg-cream-100 font-heading font-bold text-sm border border-charcoal/10 transition-colors min-h-[44px]"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-surface-elevated text-fg hover:bg-canvas-alt font-heading font-bold text-sm border border-line transition-colors min-h-[44px]"
           >
             <RotateCcw className="w-4 h-4" />
             <span>{f.submitAnother}</span>
@@ -205,24 +205,23 @@ export const AdmissionForm: React.FC = () => {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white rounded-4xl p-6 sm:p-10 border border-charcoal/10 shadow-xl max-w-2xl mx-auto"
+      className="bg-surface rounded-4xl p-6 sm:p-10 border border-line shadow-xl max-w-2xl mx-auto transition-colors"
       aria-label={isSinhala ? 'පෙරපාසල් ඇතුළත් කිරීම් අයදුම්පත' : 'Preschool Admission Enquiry Form'}
     >
       {serverError && (
         <div
           role="alert"
-          className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-3"
+          className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-400/50 text-red-600 dark:text-red-300 text-sm flex items-start gap-3"
         >
-          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-500" />
+          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
           <span>{serverError}</span>
         </div>
       )}
 
       <div className="space-y-6">
-        {/* Parent Name */}
         <div>
-          <label htmlFor="adm-parent-name" className="block text-sm font-heading font-bold text-charcoal mb-2">
-            {f.parentName} <span className="text-coral">*</span>
+          <label htmlFor="adm-parent-name" className="block text-sm font-heading font-bold text-fg mb-2">
+            {f.parentName} <span className="text-brand-cta">*</span>
           </label>
           <input
             id="adm-parent-name"
@@ -235,23 +234,22 @@ export const AdmissionForm: React.FC = () => {
             placeholder={f.parentNamePlaceholder}
             aria-invalid={!!errors.parentName}
             aria-describedby={errors.parentName ? 'parent-name-error' : undefined}
-            className={`w-full px-4 py-3 rounded-2xl border text-sm font-body bg-cream-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral/40 transition-all ${
-              errors.parentName ? 'border-red-400 bg-red-50/30' : 'border-charcoal/15'
+            className={`${inputBaseClass} ${
+              errors.parentName ? 'border-red-500/80' : 'border-line'
             }`}
           />
           {errors.parentName && (
-            <p id="parent-name-error" className="mt-1.5 text-xs text-red-500 flex items-center gap-1 font-medium">
+            <p id="parent-name-error" className="mt-1.5 text-xs text-red-600 dark:text-red-400 flex items-center gap-1 font-medium">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{errors.parentName}</span>
             </p>
           )}
         </div>
 
-        {/* Contact Phone & Email Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label htmlFor="adm-contact-number" className="block text-sm font-heading font-bold text-charcoal mb-2">
-              {f.contactNumber} <span className="text-coral">*</span>
+            <label htmlFor="adm-contact-number" className="block text-sm font-heading font-bold text-fg mb-2">
+              {f.contactNumber} <span className="text-brand-cta">*</span>
             </label>
             <input
               id="adm-contact-number"
@@ -264,12 +262,12 @@ export const AdmissionForm: React.FC = () => {
               placeholder={f.contactNumberPlaceholder}
               aria-invalid={!!errors.contactNumber}
               aria-describedby={errors.contactNumber ? 'contact-number-error' : undefined}
-              className={`w-full px-4 py-3 rounded-2xl border text-sm font-body bg-cream-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral/40 transition-all ${
-                errors.contactNumber ? 'border-red-400 bg-red-50/30' : 'border-charcoal/15'
+              className={`${inputBaseClass} ${
+                errors.contactNumber ? 'border-red-500/80' : 'border-line'
               }`}
             />
             {errors.contactNumber && (
-              <p id="contact-number-error" className="mt-1.5 text-xs text-red-500 flex items-center gap-1 font-medium">
+              <p id="contact-number-error" className="mt-1.5 text-xs text-red-600 dark:text-red-400 flex items-center gap-1 font-medium">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{errors.contactNumber}</span>
               </p>
@@ -277,7 +275,7 @@ export const AdmissionForm: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="adm-email" className="block text-sm font-heading font-bold text-charcoal mb-2">
+            <label htmlFor="adm-email" className="block text-sm font-heading font-bold text-fg mb-2">
               {f.email}
             </label>
             <input
@@ -290,12 +288,12 @@ export const AdmissionForm: React.FC = () => {
               placeholder={f.emailPlaceholder}
               aria-invalid={!!errors.email}
               aria-describedby={errors.email ? 'email-error' : undefined}
-              className={`w-full px-4 py-3 rounded-2xl border text-sm font-body bg-cream-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral/40 transition-all ${
-                errors.email ? 'border-red-400 bg-red-50/30' : 'border-charcoal/15'
+              className={`${inputBaseClass} ${
+                errors.email ? 'border-red-500/80' : 'border-line'
               }`}
             />
             {errors.email && (
-              <p id="email-error" className="mt-1.5 text-xs text-red-500 flex items-center gap-1 font-medium">
+              <p id="email-error" className="mt-1.5 text-xs text-red-600 dark:text-red-400 flex items-center gap-1 font-medium">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{errors.email}</span>
               </p>
@@ -303,10 +301,9 @@ export const AdmissionForm: React.FC = () => {
           </div>
         </div>
 
-        {/* Child's Name & Age */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label htmlFor="adm-child-name" className="block text-sm font-heading font-bold text-charcoal mb-2">
+            <label htmlFor="adm-child-name" className="block text-sm font-heading font-bold text-fg mb-2">
               {f.childName}
             </label>
             <input
@@ -316,12 +313,12 @@ export const AdmissionForm: React.FC = () => {
               value={values.childName}
               onChange={(e) => setValues({ ...values, childName: e.target.value })}
               placeholder={f.childNamePlaceholder}
-              className="w-full px-4 py-3 rounded-2xl border border-charcoal/15 text-sm font-body bg-cream-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral/40 transition-all"
+              className={`${inputBaseClass} border-line`}
             />
           </div>
 
           <div>
-            <label htmlFor="adm-child-age" className="block text-sm font-heading font-bold text-charcoal mb-2">
+            <label htmlFor="adm-child-age" className="block text-sm font-heading font-bold text-fg mb-2">
               {f.childAge}
             </label>
             <input
@@ -331,15 +328,14 @@ export const AdmissionForm: React.FC = () => {
               value={values.childAge}
               onChange={(e) => setValues({ ...values, childAge: e.target.value })}
               placeholder={f.childAgePlaceholder}
-              className="w-full px-4 py-3 rounded-2xl border border-charcoal/15 text-sm font-body bg-cream-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral/40 transition-all"
+              className={`${inputBaseClass} border-line`}
             />
           </div>
         </div>
 
-        {/* Admission Year & Contact Method */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label htmlFor="adm-desired-year" className="block text-sm font-heading font-bold text-charcoal mb-2">
+            <label htmlFor="adm-desired-year" className="block text-sm font-heading font-bold text-fg mb-2">
               {f.desiredYear}
             </label>
             <select
@@ -347,7 +343,7 @@ export const AdmissionForm: React.FC = () => {
               name="desiredYear"
               value={values.desiredYear}
               onChange={(e) => setValues({ ...values, desiredYear: e.target.value })}
-              className="w-full px-4 py-3 rounded-2xl border border-charcoal/15 text-sm font-heading font-semibold text-charcoal bg-cream-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral/40 transition-all"
+              className={`${inputBaseClass} border-line font-heading font-semibold`}
             >
               {yearOptions.map((yr) => (
                 <option key={yr} value={yr}>
@@ -359,7 +355,7 @@ export const AdmissionForm: React.FC = () => {
 
           <div>
             <fieldset>
-              <legend className="block text-sm font-heading font-bold text-charcoal mb-2">
+              <legend className="block text-sm font-heading font-bold text-fg mb-2">
                 {f.preferredContact}
               </legend>
               <div className="grid grid-cols-3 gap-2">
@@ -368,8 +364,8 @@ export const AdmissionForm: React.FC = () => {
                   onClick={() => setValues({ ...values, preferredContact: 'phone' })}
                   className={`py-2.5 px-2 rounded-xl text-xs font-heading font-bold flex flex-col items-center justify-center gap-1 border transition-all min-h-[44px] ${
                     values.preferredContact === 'phone'
-                      ? 'bg-coral text-white border-coral shadow-sm'
-                      : 'bg-cream-50 text-charcoal-light border-charcoal/10 hover:bg-cream-100'
+                      ? 'bg-brand-cta text-white border-brand-cta shadow-sm'
+                      : 'bg-surface-elevated text-fg-secondary border-line hover:bg-canvas-alt'
                   }`}
                 >
                   <Phone className="w-3.5 h-3.5" />
@@ -382,7 +378,7 @@ export const AdmissionForm: React.FC = () => {
                   className={`py-2.5 px-2 rounded-xl text-xs font-heading font-bold flex flex-col items-center justify-center gap-1 border transition-all min-h-[44px] ${
                     values.preferredContact === 'whatsapp'
                       ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                      : 'bg-cream-50 text-charcoal-light border-charcoal/10 hover:bg-cream-100'
+                      : 'bg-surface-elevated text-fg-secondary border-line hover:bg-canvas-alt'
                   }`}
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
@@ -394,8 +390,8 @@ export const AdmissionForm: React.FC = () => {
                   onClick={() => setValues({ ...values, preferredContact: 'email' })}
                   className={`py-2.5 px-2 rounded-xl text-xs font-heading font-bold flex flex-col items-center justify-center gap-1 border transition-all min-h-[44px] ${
                     values.preferredContact === 'email'
-                      ? 'bg-coral text-white border-coral shadow-sm'
-                      : 'bg-cream-50 text-charcoal-light border-charcoal/10 hover:bg-cream-100'
+                      ? 'bg-brand-cta text-white border-brand-cta shadow-sm'
+                      : 'bg-surface-elevated text-fg-secondary border-line hover:bg-canvas-alt'
                   }`}
                 >
                   <Mail className="w-3.5 h-3.5" />
@@ -406,9 +402,8 @@ export const AdmissionForm: React.FC = () => {
           </div>
         </div>
 
-        {/* Message */}
         <div>
-          <label htmlFor="adm-message" className="block text-sm font-heading font-bold text-charcoal mb-2">
+          <label htmlFor="adm-message" className="block text-sm font-heading font-bold text-fg mb-2">
             {f.message}
           </label>
           <textarea
@@ -418,15 +413,14 @@ export const AdmissionForm: React.FC = () => {
             value={values.message}
             onChange={(e) => setValues({ ...values, message: e.target.value })}
             placeholder={f.messagePlaceholder}
-            className="w-full px-4 py-3 rounded-2xl border border-charcoal/15 text-sm font-body bg-cream-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral/40 transition-all resize-none"
+            className={`${inputBaseClass} border-line resize-none`}
           />
         </div>
 
-        {/* Submit Button */}
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-4 rounded-full bg-coral hover:bg-coral-dark text-white font-heading font-bold text-base shadow-lg shadow-coral/30 hover:shadow-xl hover:shadow-coral/40 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed min-h-[48px]"
+          className="w-full py-4 rounded-full bg-brand-cta hover:bg-brand-cta-hover text-white font-heading font-bold text-base shadow-lg transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed min-h-[48px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
         >
           {isSubmitting ? (
             <span>{f.submitting}</span>
@@ -438,10 +432,13 @@ export const AdmissionForm: React.FC = () => {
           )}
         </button>
 
-        <p className="text-[11px] text-charcoal-muted text-center font-body">
-          🔒 {isSinhala
-            ? 'ඔබගේ තොරතුරු රහසිගතව තබාගන්නා අතර, පෙරපාසල් ඇතුළත් කිරීම් කටයුතු සඳහා පමණක් භාවිතා කෙරේ.'
-            : 'Your information is safely handled and used solely for Little Flowers preschool enrolment communication.'}
+        <p className="text-[11px] text-fg-muted text-center font-body inline-flex items-center justify-center gap-1.5 w-full">
+          <Lock className="w-3.5 h-3.5 shrink-0" />
+          <span>
+            {isSinhala
+              ? 'ඔබගේ තොරතුරු රහසිගතව තබාගන්නා අතර, පෙරපාසල් ඇතුළත් කිරීම් කටයුතු සඳහා පමණක් භාවිතා කෙරේ.'
+              : 'Your information is safely handled and used solely for Little Flowers preschool enrolment communication.'}
+          </span>
         </p>
       </div>
     </form>

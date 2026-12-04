@@ -1,86 +1,11 @@
-export interface SeasonalThemeConfig {
-  activeSeason: 'christmas-2026' | 'default';
-  christmas: {
-    /**
-     * Master switch for the seasonal transformation.
-     * Set to `false` (or change activeSeason to 'default') after the festive
-     * period to restore standard Little Flowers Preschool branding immediately.
-     */
-    enabled: boolean;
-    campaignYear: number;
-    campaignPeriodLabel: {
-      en: string;
-      si: string;
-    };
-    /**
-     * Christmas Day start & end boundaries in Sri Lanka Standard Time (UTC+05:30).
-     */
-    targetDateIso: string;
-    christmasDayEndIso: string;
-    features: {
-      decorations: boolean;
-      snowfall: boolean;
-      countdown: boolean;
-      heroTransformation: boolean;
-      christmasSection: boolean;
-      christmasNavbar: boolean;
-      christmasFooter: boolean;
-      admissionsHarmony: boolean;
-    };
-    snowfall: {
-      desktopCount: number;
-      mobileCount: number;
-    };
-    gallery: {
-      /**
-       * Set to true once the school adds genuine December 2026 Christmas event photos
-       * in `src/data/christmasContent.ts`.
-       */
-      hasUploadedChristmasPhotos: boolean;
-    };
-  };
-}
-
-export const seasonalTheme: SeasonalThemeConfig = {
-  activeSeason: 'christmas-2026',
-  christmas: {
-    enabled: true,
-    campaignYear: 2026,
-    campaignPeriodLabel: {
-      en: 'December 2026',
-      si: '2026 දෙසැම්බර්',
-    },
-    targetDateIso: '2026-12-25T00:00:00+05:30',
-    christmasDayEndIso: '2026-12-26T00:00:00+05:30',
-    features: {
-      decorations: true,
-      snowfall: true,
-      countdown: true,
-      heroTransformation: true,
-      christmasSection: true,
-      christmasNavbar: true,
-      christmasFooter: true,
-      admissionsHarmony: true,
-    },
-    snowfall: {
-      desktopCount: 16,
-      mobileCount: 8,
-    },
-    gallery: {
-      hasUploadedChristmasPhotos: false,
-    },
-  },
-};
-
-export function isChristmasActive(): boolean {
-  return seasonalTheme.activeSeason === 'christmas-2026' && seasonalTheme.christmas.enabled;
-}
-
-export function isFeatureEnabled(
-  feature: keyof SeasonalThemeConfig['christmas']['features']
-): boolean {
-  return isChristmasActive() && seasonalTheme.christmas.features[feature];
-}
+import {
+  DEFAULT_BRAND_CAMPAIGN,
+  SeasonalCampaignConfig,
+  resolveActiveCampaign,
+  getColomboDateString,
+  validateSeasonalCampaigns,
+  seasonalCampaigns,
+} from './seasonalCampaigns';
 
 export type ChristmasCountdownStatus = 'countdown' | 'christmas-day' | 'post-christmas';
 
@@ -92,13 +17,72 @@ export interface ChristmasCountdownSnapshot {
   seconds: number;
 }
 
+export const CHRISTMAS_2026_TARGET_ISO = '2026-12-25T00:00:00+05:30';
+export const CHRISTMAS_2026_END_ISO = '2026-12-26T00:00:00+05:30';
+
+/**
+ * Returns the active campaign according to Asia/Colombo date unless overridden explicitly in dev mode.
+ */
+export function getActiveSeasonalCampaign(dateInput?: Date | number | string): SeasonalCampaignConfig {
+  return resolveActiveCampaign(dateInput);
+}
+
+export function isChristmasActive(dateInput?: Date | number | string): boolean {
+  return resolveActiveCampaign(dateInput).id === 'christmas-2026';
+}
+
+export function isNewYearActive(dateInput?: Date | number | string): boolean {
+  return resolveActiveCampaign(dateInput).id === 'new-year-2027';
+}
+
+export function isFeatureEnabled(
+  feature: 'decorations' | 'snowfall' | 'countdown' | 'heroTransformation' | 'christmasSection' | 'christmasNavbar' | 'christmasFooter' | 'admissionsHarmony',
+  campaign: SeasonalCampaignConfig = resolveActiveCampaign()
+): boolean {
+  if (campaign.id === 'default') return false;
+  switch (feature) {
+    case 'decorations':
+      return campaign.animations.heroDecorations;
+    case 'snowfall':
+      return campaign.snowfall.enabled;
+    case 'countdown':
+      return campaign.animations.countdownEnabled;
+    case 'heroTransformation':
+      return campaign.visibility.heroTransformation;
+    case 'christmasSection':
+      return campaign.id === 'christmas-2026' && campaign.visibility.seasonalSection;
+    case 'christmasNavbar':
+      return campaign.visibility.seasonalNavbar;
+    case 'christmasFooter':
+      return campaign.visibility.seasonalFooter;
+    case 'admissionsHarmony':
+      return campaign.visibility.admissionsHarmony;
+    default:
+      return false;
+  }
+}
+
+/**
+ * Legacy-compatible config facade backed directly by the automatic date-driven seasonal engine.
+ */
+export const seasonalTheme = {
+  get activeSeason() {
+    return resolveActiveCampaign().id;
+  },
+  get todayColombo() {
+    return getColomboDateString();
+  },
+  validation: validateSeasonalCampaigns(seasonalCampaigns),
+  defaultBrand: DEFAULT_BRAND_CAMPAIGN,
+};
+
 /**
  * Computes an accurate countdown to 25 December 2026 in Sri Lanka Standard Time (UTC+05:30).
- * Stops automatically once Christmas Day arrives and transitions cleanly to greetings.
+ * Automatically halts countdown and transitions to celebratory greetings on & after 25 December.
  */
 export function getSriLankaChristmasCountdown(nowMs: number = Date.now()): ChristmasCountdownSnapshot {
-  const targetMs = new Date(seasonalTheme.christmas.targetDateIso).getTime();
-  const christmasEndMs = new Date(seasonalTheme.christmas.christmasDayEndIso).getTime();
+  const targetMs = new Date(CHRISTMAS_2026_TARGET_ISO).getTime();
+  const christmasEndMs = new Date(CHRISTMAS_2026_END_ISO).getTime();
 
   if (nowMs >= christmasEndMs) {
     return {

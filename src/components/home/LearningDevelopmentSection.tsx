@@ -10,7 +10,6 @@ import {
   Sparkles,
   Palette,
   ArrowRight,
-  Check,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
@@ -21,19 +20,27 @@ export const LearningDevelopmentSection: React.FC = () => {
   const langKey = isSinhala ? 'si' : 'en';
 
   const iconMap: Record<string, React.ReactNode> = {
-    Brain: <Brain className="w-7 h-7" />,
-    MessageSquareHeart: <MessageSquareHeart className="w-7 h-7" />,
-    Users: <Users className="w-7 h-7" />,
-    HeartHandshake: <HeartHandshake className="w-7 h-7" />,
-    Sparkles: <Sparkles className="w-7 h-7" />,
-    Palette: <Palette className="w-7 h-7" />,
+    Brain: <Brain className="w-7 h-7 text-fg" />,
+    MessageSquareHeart: <MessageSquareHeart className="w-7 h-7 text-fg" />,
+    Users: <Users className="w-7 h-7 text-fg" />,
+    HeartHandshake: <HeartHandshake className="w-7 h-7 text-fg" />,
+    Sparkles: <Sparkles className="w-7 h-7 text-fg" />,
+    Palette: <Palette className="w-7 h-7 text-fg" />,
+  };
+
+  const badgePaletteById: Record<string, string> = {
+    intellectual: 'bg-pastel-pink border border-brand-secondary/35',
+    language: 'bg-pastel-yellow border border-brand-accent/35',
+    social: 'bg-pastel-mint border border-brand/25',
+    emotional: 'bg-pastel-pink border border-brand-secondary/35',
+    physical: 'bg-pastel-sky border border-brand/25',
+    creative: 'bg-pastel-yellow border border-brand-accent/35',
   };
 
   return (
-    <section className="py-20 lg:py-28 bg-cream relative overflow-hidden">
-      {/* Decorative Blur Backgrounds */}
-      <div className="absolute top-1/3 left-0 w-80 h-80 rounded-full bg-yellow-sunshine/20 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-0 w-96 h-96 rounded-full bg-pink-soft/30 blur-3xl pointer-events-none" />
+    <section className="py-20 lg:py-28 bg-canvas-alt relative overflow-hidden transition-colors duration-300">
+      <div className="absolute top-1/3 left-0 w-80 h-80 rounded-full bg-pastel-yellow/35 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-0 w-96 h-96 rounded-full bg-pastel-pink/35 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
@@ -43,44 +50,39 @@ export const LearningDevelopmentSection: React.FC = () => {
           badgeColor="coral"
         />
 
-        {/* 6 Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-12">
           {developmentAreas.map((area) => (
             <div
               key={area.id}
-              className="bg-white rounded-3xl p-6 sm:p-8 border border-charcoal/5 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between group"
+              className="bg-surface rounded-3xl p-6 sm:p-8 border border-line shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between group"
             >
               <div>
-                {/* Icon & Accent Circle */}
                 <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110 shadow-sm"
-                  style={{
-                    backgroundColor: area.bgLight,
-                    color: area.accentColor === '#FFD66B' ? '#C49000' : area.accentColor,
-                  }}
+                  className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110 shadow-sm ${
+                    badgePaletteById[area.id] || 'bg-pastel-mint'
+                  }`}
                 >
-                  {iconMap[area.iconName] || <Sparkles className="w-7 h-7" />}
+                  {iconMap[area.iconName] || <Sparkles className="w-7 h-7 text-fg" />}
                 </div>
 
-                <h3 className="font-heading font-bold text-xl text-charcoal mb-2 group-hover:text-coral transition-colors">
+                <h3 className="font-heading font-bold text-xl text-fg mb-2 group-hover:text-brand-cta transition-colors">
                   {area.title[langKey]}
                 </h3>
 
-                <p className="text-xs uppercase font-bold tracking-wider text-charcoal-muted mb-4">
+                <p className="text-xs uppercase font-bold tracking-wider text-fg-muted mb-4">
                   {area.subtitle[langKey]}
                 </p>
 
-                <p className="font-body text-charcoal-light text-sm leading-relaxed mb-6">
+                <p className="font-body text-fg-secondary text-sm leading-relaxed mb-6">
                   {area.description[langKey]}
                 </p>
               </div>
 
-              {/* Point highlights */}
-              <div className="pt-4 border-t border-charcoal/5">
+              <div className="pt-4 border-t border-line">
                 <ul className="space-y-1.5">
                   {area.points[langKey].slice(0, 2).map((point, i) => (
-                    <li key={i} className="flex items-center gap-2 text-xs text-charcoal font-medium">
-                      <span className="w-1.5 h-1.5 rounded-full bg-coral shrink-0" />
+                    <li key={i} className="flex items-center gap-2 text-xs text-fg font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand-cta shrink-0" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -90,14 +92,13 @@ export const LearningDevelopmentSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Bottom CTA to Full Learning Page */}
         <div className="mt-14 text-center">
           <Link
             href="/learning"
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white text-charcoal font-heading font-bold text-base border-2 border-charcoal/10 hover:border-coral hover:text-coral shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-surface text-fg font-heading font-bold text-base border-2 border-line hover:border-brand-cta hover:text-brand-cta shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 min-h-[44px]"
           >
             <span>{t.learningSection.viewAll}</span>
-            <ArrowRight className="w-5 h-5 text-coral" />
+            <ArrowRight className="w-5 h-5 text-brand-cta" />
           </Link>
         </div>
       </div>

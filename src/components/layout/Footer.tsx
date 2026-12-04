@@ -5,21 +5,35 @@ import Link from 'next/link';
 import { Phone, MapPin, Youtube, Heart, ExternalLink, MessageCircle, Sparkles } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { useLanguage } from '@/context/LanguageContext';
+import { useTheme } from '@/context/ThemeContext';
 import { schoolInfo } from '@/data/siteContent';
-import { isFeatureEnabled } from '@/config/seasonalTheme';
 import { christmasContent } from '@/data/christmasContent';
+import { newYear2027Content } from '@/data/seasonalContent';
 import {
   FairyLightsGarland,
   GoldStarSvg,
   PineGarlandCorner,
 } from '@/components/christmas/ChristmasIllustrations';
+import {
+  BlossomBranchCorner,
+  PastelButterflySvg,
+  SpringBuntingGarland,
+} from '@/components/christmas/NewYearIllustrations';
 
 export const Footer: React.FC = () => {
   const { t, language, isSinhala } = useLanguage();
+  const { activeSeason, activeCampaign } = useTheme();
   const currentYear = new Date().getFullYear();
-  const isChristmasFooter = isFeatureEnabled('christmasFooter');
-  const showDecorations = isFeatureEnabled('decorations');
-  const xmasFooterCopy = christmasContent[language].footer;
+
+  const isChristmas = activeSeason === 'christmas-2026' && activeCampaign.visibility.seasonalFooter;
+  const isNewYear = activeSeason === 'new-year-2027' && activeCampaign.visibility.seasonalFooter;
+  const showDecor = activeCampaign.animations.heroDecorations;
+
+  const seasonalGreeting = isChristmas
+    ? christmasContent[language].footer
+    : isNewYear
+    ? newYear2027Content[language].footer
+    : null;
 
   const quickLinks = [
     { href: '/', label: t.nav.home },
@@ -31,15 +45,9 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer
-      className={`text-white pt-16 pb-12 relative overflow-hidden border-t-4 ${
-        isChristmasFooter
-          ? 'bg-gradient-to-b from-xmas-forest via-xmas-forest to-xmas-forest-deep border-xmas-gold'
-          : 'bg-charcoal border-yellow-sunshine'
-      }`}
-    >
-      {/* Top Festive Decorations */}
-      {isChristmasFooter && showDecorations && (
+    <footer className="bg-brand-footer text-white pt-16 pb-12 relative overflow-hidden border-t-4 border-brand-accent transition-colors duration-300">
+      {/* Season-Exclusive Decorations (Disappear Automatically Outside Campaign Windows) */}
+      {isChristmas && showDecor && (
         <>
           <div className="absolute top-0 inset-x-0 opacity-90 pointer-events-none z-0">
             <FairyLightsGarland />
@@ -55,31 +63,55 @@ export const Footer: React.FC = () => {
         </>
       )}
 
+      {isNewYear && showDecor && (
+        <>
+          <div className="absolute top-0 inset-x-0 opacity-85 pointer-events-none z-0">
+            <SpringBuntingGarland />
+          </div>
+          <BlossomBranchCorner
+            side="left"
+            className="hidden xl:block absolute top-0 left-0 w-36 2xl:w-44 h-auto opacity-85 pointer-events-none z-0"
+          />
+          <BlossomBranchCorner
+            side="right"
+            className="hidden xl:block absolute top-0 right-0 w-36 2xl:w-44 h-auto opacity-85 pointer-events-none z-0"
+          />
+        </>
+      )}
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Seasonal Christmas Greeting Strip */}
-        {isChristmasFooter && (
-          <div className="mb-10 rounded-3xl bg-white/10 backdrop-blur-sm border border-xmas-gold/40 px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md text-center sm:text-left">
+        {/* Dynamic Seasonal Greeting Banner */}
+        {seasonalGreeting && (
+          <div className="mb-10 rounded-3xl bg-white/10 backdrop-blur-sm border border-brand-accent/45 px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md text-center sm:text-left">
             <div className="flex flex-col sm:flex-row items-center gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-xmas-burgundy border border-xmas-gold/50 flex items-center justify-center shrink-0 shadow-sm">
-                <GoldStarSvg size={22} />
+              <div
+                className={`w-11 h-11 rounded-2xl border border-brand-accent/55 flex items-center justify-center shrink-0 shadow-sm ${
+                  isChristmas ? 'bg-xmas-burgundy' : 'bg-[#245A42]'
+                }`}
+              >
+                {isChristmas ? (
+                  <GoldStarSvg size={22} />
+                ) : (
+                  <PastelButterflySvg size={24} wingColor="#E9A49B" accentColor="#FFD66B" />
+                )}
               </div>
               <div>
                 <p
-                  className={`text-base sm:text-xl font-extrabold text-xmas-gold-glow ${
+                  className={`text-base sm:text-xl font-extrabold text-[#FFE69C] ${
                     isSinhala ? 'font-sinhala' : 'font-heading'
                   }`}
                 >
-                  {xmasFooterCopy.greeting}
+                  {seasonalGreeting.greeting}
                 </p>
-                <p className="text-xs sm:text-sm text-xmas-winter/90 font-body mt-0.5">
-                  {xmasFooterCopy.greetingSub}
+                <p className="text-xs sm:text-sm text-white/85 font-body mt-0.5">
+                  {seasonalGreeting.greetingSub}
                 </p>
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-xmas-gold/20 border border-xmas-gold/40 text-xmas-gold-light text-xs font-bold shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-brand-accent/45 text-[#FFE69C] text-xs font-bold shrink-0">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{isSinhala ? '2026 දෙසැම්බර්' : 'December 2026'}</span>
+              <span>{activeCampaign.name[language]}</span>
             </span>
           </div>
         )}
@@ -117,11 +149,7 @@ export const Footer: React.FC = () => {
 
           {/* Col 2: Quick Links */}
           <div className="lg:col-span-3">
-            <h3
-              className={`font-heading font-bold text-base uppercase tracking-wider mb-4 ${
-                isChristmasFooter ? 'text-xmas-gold-light' : 'text-yellow-sunshine'
-              }`}
-            >
+            <h3 className="font-heading font-bold text-base uppercase tracking-wider mb-4 text-[#FFE69C]">
               {t.footer.quickLinks}
             </h3>
             <ul className="space-y-2.5">
@@ -140,20 +168,12 @@ export const Footer: React.FC = () => {
 
           {/* Col 3: Contact & Location */}
           <div className="lg:col-span-4">
-            <h3
-              className={`font-heading font-bold text-base uppercase tracking-wider mb-4 ${
-                isChristmasFooter ? 'text-xmas-gold-light' : 'text-yellow-sunshine'
-              }`}
-            >
+            <h3 className="font-heading font-bold text-base uppercase tracking-wider mb-4 text-[#FFE69C]">
               {t.footer.contactInfo}
             </h3>
             <ul className="space-y-3.5 text-sm text-white/85">
               <li className="flex items-start gap-3">
-                <MapPin
-                  className={`w-5 h-5 shrink-0 mt-0.5 ${
-                    isChristmasFooter ? 'text-xmas-gold' : 'text-coral'
-                  }`}
-                />
+                <MapPin className="w-5 h-5 shrink-0 mt-0.5 text-[#FFE69C]" />
                 <div>
                   <span className="block font-semibold text-white">
                     {t.footer.addressTitle}
@@ -165,9 +185,7 @@ export const Footer: React.FC = () => {
                     href={schoolInfo.contact.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 text-xs hover:underline mt-1 font-semibold ${
-                      isChristmasFooter ? 'text-xmas-gold-light' : 'text-yellow-sunshine'
-                    }`}
+                    className="inline-flex items-center gap-1.5 text-xs hover:underline mt-1 font-semibold text-[#FFE69C]"
                   >
                     <span>{t.footer.locationDirections}</span>
                     <ExternalLink className="w-3 h-3" />
@@ -176,20 +194,14 @@ export const Footer: React.FC = () => {
               </li>
 
               <li className="flex items-start gap-3">
-                <Phone
-                  className={`w-5 h-5 shrink-0 mt-0.5 ${
-                    isChristmasFooter ? 'text-xmas-gold' : 'text-coral'
-                  }`}
-                />
+                <Phone className="w-5 h-5 shrink-0 mt-0.5 text-[#FFE69C]" />
                 <div>
                   <span className="block font-semibold text-white">
                     {t.footer.phoneTitle}
                   </span>
                   <a
                     href={`tel:${schoolInfo.contact.phone}`}
-                    className={`text-white/95 transition-colors font-bold block mt-0.5 text-base ${
-                      isChristmasFooter ? 'hover:text-xmas-gold-light' : 'hover:text-coral'
-                    }`}
+                    className="text-white/95 hover:text-[#FFE69C] transition-colors font-bold block mt-0.5 text-base"
                   >
                     {schoolInfo.contact.phoneDisplay}
                   </a>
@@ -206,11 +218,7 @@ export const Footer: React.FC = () => {
           </p>
           <div className="flex items-center gap-1.5">
             <span>{t.footer.builtWithLove}</span>
-            <Heart
-              className={`w-3.5 h-3.5 inline ${
-                isChristmasFooter ? 'text-xmas-gold fill-xmas-gold' : 'text-coral fill-coral'
-              }`}
-            />
+            <Heart className="w-3.5 h-3.5 inline text-[#FFE69C] fill-[#FFE69C]" />
           </div>
         </div>
       </div>

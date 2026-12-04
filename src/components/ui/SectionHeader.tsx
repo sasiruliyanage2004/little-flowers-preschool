@@ -21,11 +21,11 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   className = '',
 }) => {
   const badgeColors = {
-    coral: 'bg-coral-light/20 text-coral-dark border-coral/30',
-    yellow: 'bg-yellow-sunshine/25 text-yellow-dark border-yellow-sunshine/40',
-    mint: 'bg-mint-soft/50 text-emerald-800 border-mint-dark/40',
-    pink: 'bg-pink-soft text-pink-dark border-pink-dark/30',
-    sky: 'bg-sky-soft text-blue-800 border-sky-dark/40',
+    coral: 'bg-pastel-pink/80 text-fg border-brand-cta/30',
+    yellow: 'bg-pastel-yellow/80 text-fg border-brand-accent/40',
+    mint: 'bg-pastel-mint/80 text-fg border-brand/30',
+    pink: 'bg-pastel-pink/85 text-fg border-brand-secondary/50',
+    sky: 'bg-pastel-sky/85 text-fg border-brand/25',
   };
 
   const alignStyles = {
@@ -44,11 +44,11 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           <span>{badge}</span>
         </div>
       )}
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-charcoal leading-tight tracking-tight">
+      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-fg leading-tight tracking-tight">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-base sm:text-lg lg:text-xl text-charcoal-light font-body leading-relaxed max-w-2xl">
+        <p className="mt-4 text-base sm:text-lg lg:text-xl text-fg-secondary font-body leading-relaxed max-w-2xl">
           {subtitle}
         </p>
       )}

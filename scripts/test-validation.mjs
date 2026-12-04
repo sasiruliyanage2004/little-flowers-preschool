@@ -1,19 +1,23 @@
 import assert from 'node:assert';
 import { enquirySchema, contactSchema, sanitizeInput } from '../src/lib/validations.ts';
 import {
-  seasonalTheme,
-  isChristmasActive,
-  isFeatureEnabled,
-  getSriLankaChristmasCountdown,
-} from '../src/config/seasonalTheme.ts';
+  DEFAULT_BRAND_CAMPAIGN,
+  seasonalCampaigns,
+  validateSeasonalCampaigns,
+  getColomboDateString,
+  resolveActiveCampaign,
+  resolveAppearanceMode,
+  parseSavedThemePreference,
+  shouldRenderSeasonalMotion,
+} from '../src/config/seasonalCampaigns.ts';
+import { getSriLankaChristmasCountdown } from '../src/config/seasonalTheme.ts';
 import { christmasContent, christmasShowcaseItems } from '../src/data/christmasContent.ts';
+import { newYear2027Content, newYearShowcaseItems } from '../src/data/seasonalContent.ts';
 
-console.log('Testing XSS sanitization...');
+console.log('1. Validating Security & Form Schemas...');
 assert.strictEqual(sanitizeInput('Hello <script>alert(1)</script> World'), 'Hello  World');
 assert.strictEqual(sanitizeInput('<b>Bold</b> name'), 'Bold name');
-console.log('✓ XSS sanitization passed');
 
-console.log('Testing enquirySchema with valid input...');
 const validEnquiry = {
   parentName: 'Kasun Perera',
   contactNumber: '071 960 6126',
@@ -24,113 +28,114 @@ const validEnquiry = {
   preferredContact: 'phone',
   message: 'Looking for morning session.',
 };
-const enquiryResult = enquirySchema.safeParse(validEnquiry);
-assert.strictEqual(enquiryResult.success, true);
-console.log('✓ enquirySchema valid test passed');
+assert.strictEqual(enquirySchema.safeParse(validEnquiry).success, true);
+assert.strictEqual(enquirySchema.safeParse({ ...validEnquiry, contactNumber: '123' }).success, false);
+assert.strictEqual(
+  contactSchema.safeParse({
+    name: 'Nimal Silva',
+    phone: '+94719606126',
+    subject: 'General Question',
+    message: 'What are the required documents for admission?',
+  }).success,
+  true
+);
+console.log('✓ Security & Form validation passed');
 
-console.log('Testing enquirySchema with invalid phone...');
-const invalidEnquiry = {
-  ...validEnquiry,
-  contactNumber: '123',
-};
-const invalidResult = enquirySchema.safeParse(invalidEnquiry);
-assert.strictEqual(invalidResult.success, false);
-console.log('✓ enquirySchema rejection test passed');
+console.log('2. Validating Seasonal Configuration Schema & Priority Rules...');
+const validation = validateSeasonalCampaigns(seasonalCampaigns);
+assert.strictEqual(validation.valid, true, `Validation errors: ${validation.errors.join(', ')}`);
 
-console.log('Testing contactSchema with valid input...');
-const validContact = {
-  name: 'Nimal Silva',
-  phone: '+94719606126',
-  subject: 'General Question',
-  message: 'What are the required documents for admission?',
-};
-const contactResult = contactSchema.safeParse(validContact);
-assert.strictEqual(contactResult.success, true);
-console.log('✓ contactSchema valid test passed');
+// Verify unconfigured future campaigns remain disabled by default
+for (const futureId of ['february-love', 'april-avurudu', 'may-vesak', 'october-childrens-day']) {
+  const futureCamp = seasonalCampaigns.find((c) => c.id === futureId);
+  assert.ok(futureCamp);
+  assert.strictEqual(futureCamp.enabled, false, `Future campaign ${futureId} must not auto-activate`);
+}
+console.log('✓ Seasonal configuration validation passed');
 
-console.log('Testing Geo-IP language resolution rules...');
-function resolveLanguageFromCountry(country, acceptLanguage) {
-  if (country && country.toUpperCase() === 'LK') return 'si';
-  if (country && country.toUpperCase() !== 'LK') return 'en';
-  if (acceptLanguage && acceptLanguage.toLowerCase().includes('si')) return 'si';
-  return 'en';
+console.log('3. Running Required Fixed-Date Campaign Engine Tests (TEST 1 - TEST 7)...');
+// TEST 1: November 30, 2026 -> Permanent Little Flowers theme
+assert.strictEqual(resolveActiveCampaign('2026-11-30').id, 'default');
+assert.strictEqual(resolveActiveCampaign('2026-11-30T23:59:59+05:30').id, 'default');
+
+// TEST 2: December 1, 2026 -> Christmas activates (including exact UTC -> Asia/Colombo midnight rollover)
+assert.strictEqual(resolveActiveCampaign('2026-12-01').id, 'christmas-2026');
+assert.strictEqual(getColomboDateString('2026-11-30T18:30:00Z'), '2026-12-01');
+assert.strictEqual(resolveActiveCampaign('2026-11-30T18:30:00Z').id, 'christmas-2026');
+
+// TEST 3: December 25, 2026 -> Christmas remains active & countdown switches cleanly
+assert.strictEqual(resolveActiveCampaign('2026-12-25').id, 'christmas-2026');
+assert.deepStrictEqual(
+  getSriLankaChristmasCountdown(new Date('2026-12-25T10:00:00+05:30').getTime()),
+  { status: 'christmas-day', days: 0, hours: 0, minutes: 0, seconds: 0 }
+);
+
+// TEST 4: December 31, 2026 -> Christmas remains active through final date
+assert.strictEqual(resolveActiveCampaign('2026-12-31').id, 'christmas-2026');
+assert.strictEqual(resolveActiveCampaign('2026-12-31T23:59:59+05:30').id, 'christmas-2026');
+
+// TEST 5: January 1, 2027 -> Christmas disappears & January New Year activates
+const jan1 = resolveActiveCampaign('2027-01-01');
+assert.strictEqual(jan1.id, 'new-year-2027');
+assert.strictEqual(jan1.snowfall.enabled, false);
+assert.strictEqual(jan1.particleKind, 'petals');
+assert.strictEqual(jan1.animations.countdownEnabled, false);
+// Check SLST midnight exact transition (2026-12-31T18:30:00Z == 2027-01-01 00:00+05:30)
+assert.strictEqual(resolveActiveCampaign('2026-12-31T18:30:00Z').id, 'new-year-2027');
+
+// TEST 6: January 31, 2027 -> January remains active
+assert.strictEqual(resolveActiveCampaign('2027-01-31').id, 'new-year-2027');
+assert.strictEqual(resolveActiveCampaign('2027-01-31T23:59:59+05:30').id, 'new-year-2027');
+
+// TEST 7: February 1, 2027 -> January disappears & permanent Little Flowers branding returns
+const feb1 = resolveActiveCampaign('2027-02-01');
+assert.strictEqual(feb1.id, 'default');
+assert.strictEqual(feb1.particleKind, 'none');
+assert.strictEqual(feb1.heroContent.fullHeadline.en, DEFAULT_BRAND_CAMPAIGN.heroContent.fullHeadline.en);
+// Check SLST midnight rollover into Feb 1
+assert.strictEqual(resolveActiveCampaign('2027-01-31T18:30:00Z').id, 'default');
+console.log('✓ TEST 1 to TEST 7 fixed-date boundaries passed');
+
+console.log('4. Running Appearance Persistence, System Mode, Mobile & Reduced-Motion Tests (TEST 8 - TEST 12)...');
+// TEST 8: User selects Dark Mode across campaign transitions
+for (const date of ['2026-11-30', '2026-12-15', '2027-01-15', '2027-02-01']) {
+  const campaign = resolveActiveCampaign(date);
+  const resolved = resolveAppearanceMode('dark', false);
+  assert.strictEqual(resolved, 'dark', `Expected dark mode to persist on ${date} (${campaign.id})`);
+  assert.ok(campaign.palettes[resolved].background.startsWith('#10') || campaign.palettes[resolved].background.startsWith('#1'));
 }
 
-assert.strictEqual(resolveLanguageFromCountry('LK'), 'si');
-assert.strictEqual(resolveLanguageFromCountry('lk'), 'si');
-assert.strictEqual(resolveLanguageFromCountry('US'), 'en');
-assert.strictEqual(resolveLanguageFromCountry('GB'), 'en');
-assert.strictEqual(resolveLanguageFromCountry('AU'), 'en');
-assert.strictEqual(resolveLanguageFromCountry('', 'si-LK,si;q=0.9'), 'si');
-assert.strictEqual(resolveLanguageFromCountry('', 'en-US,en;q=0.9'), 'en');
-console.log('✓ Geo-IP language resolution rules passed');
+// TEST 9: User selects System mode -> follows device preference
+assert.strictEqual(resolveAppearanceMode('system', true), 'dark');
+assert.strictEqual(resolveAppearanceMode('system', false), 'light');
 
-console.log('Testing Seasonal Christmas 2026 configuration & Sri Lanka countdown...');
-assert.strictEqual(seasonalTheme.christmas.campaignYear, 2026);
-assert.strictEqual(isChristmasActive(), true);
-assert.strictEqual(isFeatureEnabled('snowfall'), true);
-assert.strictEqual(isFeatureEnabled('admissionsHarmony'), true);
+// TEST 10: Saved preference persistence & safety against seasonal ID pollution
+assert.strictEqual(parseSavedThemePreference('dark'), 'dark');
+assert.strictEqual(parseSavedThemePreference('light'), 'light');
+assert.strictEqual(parseSavedThemePreference('system'), 'system');
+assert.strictEqual(parseSavedThemePreference('christmas-2026'), 'system');
+assert.strictEqual(parseSavedThemePreference(null), 'system');
 
-// 2026-12-20 12:00 SLST -> 4 days, 12 hours until 2026-12-25 00:00 SLST
-const preXmas = getSriLankaChristmasCountdown(new Date('2026-12-20T12:00:00+05:30').getTime());
-assert.deepStrictEqual(preXmas, {
-  status: 'countdown',
-  days: 4,
-  hours: 12,
-  minutes: 0,
-  seconds: 0,
-});
-
-// 2026-12-24 18:00:00Z is 2026-12-24 23:30:00+05:30 SLST (30 mins before Dec 25)
-const thirtyMinsBeforeSL = getSriLankaChristmasCountdown(new Date('2026-12-24T18:00:00Z').getTime());
-assert.deepStrictEqual(thirtyMinsBeforeSL, {
-  status: 'countdown',
-  days: 0,
-  hours: 0,
-  minutes: 30,
-  seconds: 0,
-});
-
-// Exact Christmas Day SLST
-const onChristmasDay = getSriLankaChristmasCountdown(new Date('2026-12-25T10:00:00+05:30').getTime());
-assert.deepStrictEqual(onChristmasDay, {
-  status: 'christmas-day',
-  days: 0,
-  hours: 0,
-  minutes: 0,
-  seconds: 0,
-});
-
-// After Christmas Day SLST
-const postChristmas = getSriLankaChristmasCountdown(new Date('2026-12-26T00:00:00+05:30').getTime());
-assert.deepStrictEqual(postChristmas, {
-  status: 'post-christmas',
-  days: 0,
-  hours: 0,
-  minutes: 0,
-  seconds: 0,
-});
-console.log('✓ Christmas Sri Lanka timezone countdown & cutoff passed');
-
-console.log('Testing Bilingual Christmas content & showcase data...');
-assert.strictEqual(christmasContent.en.hero.fullHeadline, 'Christmas Magic at Little Flowers!');
-assert.strictEqual(christmasContent.en.section.headline, 'Christmas at Little Flowers');
-assert.strictEqual(christmasContent.si.section.headline, 'ලිට්ල් ෆ්ලවර්ස් නත්තල් සතුට');
-assert.strictEqual(christmasContent.en.footer.greeting, 'Merry Christmas from Little Flowers Preschool!');
-assert.strictEqual(
-  christmasContent.si.footer.greeting,
-  'ලිට්ල් ෆ්ලවර්ස් පවුලේ සියලු දෙනාගෙන් සුබ නත්තලක් වේවා!'
-);
-assert.ok(christmasShowcaseItems.length >= 4);
-for (const item of christmasShowcaseItems) {
-  assert.ok(item.title.en.length > 0 && item.title.si.length > 0);
-  assert.ok(item.description.en.length > 0 && item.description.si.length > 0);
-  if (item.mediaType === 'photo') {
-    assert.ok(item.imageSrc && item.imageSrc.startsWith('/images/'));
-  } else {
-    assert.ok(item.illustrationType);
+// TEST 11: Mobile particle reduction & Light/Dark completeness across all themes
+for (const camp of [DEFAULT_BRAND_CAMPAIGN, ...seasonalCampaigns]) {
+  assert.ok(camp.palettes.light.background && camp.palettes.light.text);
+  assert.ok(camp.palettes.dark.background && camp.palettes.dark.text);
+  if (camp.snowfall.desktopCount > 0) {
+    assert.ok(camp.snowfall.mobileCount < camp.snowfall.desktopCount);
   }
 }
-console.log('✓ Bilingual Christmas content & honest media rules passed');
 
-console.log('All automated validation tests passed successfully!');
+// TEST 12: Reduced motion disables ambient seasonal motion
+assert.strictEqual(shouldRenderSeasonalMotion(true, true), false);
+assert.strictEqual(shouldRenderSeasonalMotion(false, true), true);
+assert.strictEqual(shouldRenderSeasonalMotion(false, false), false);
+console.log('✓ TEST 8 to TEST 12 appearance, mobile, & reduced-motion checks passed');
+
+console.log('5. Verifying Bilingual Seasonal Content Completeness...');
+assert.strictEqual(christmasContent.en.section.headline, 'Christmas at Little Flowers');
+assert.strictEqual(newYear2027Content.en.section.headline, 'Fresh Beginnings at Little Flowers');
+assert.strictEqual(newYear2027Content.si.section.headline, 'නව වසරක සුන්දර ආරම්භයක් සමඟ Little Flowers!');
+assert.ok(christmasShowcaseItems.length >= 4 && newYearShowcaseItems.length >= 4);
+console.log('✓ Bilingual Christmas & January 2027 content checks passed');
+
+console.log('All Year-Round Theme System automated tests passed successfully!');

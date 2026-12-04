@@ -1,8 +1,11 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { isFeatureEnabled } from '@/config/seasonalTheme';
+import { useTheme } from '@/context/ThemeContext';
 import { GoldStarSvg } from '@/components/christmas/ChristmasIllustrations';
+import { PastelButterflySvg } from '@/components/christmas/NewYearIllustrations';
 
 interface LogoProps {
   className?: string;
@@ -17,7 +20,9 @@ export const Logo: React.FC<LogoProps> = ({
   showEst = true,
   isWhite = false,
 }) => {
-  const showSeasonalStar = isFeatureEnabled('decorations');
+  const { activeSeason, activeCampaign } = useTheme();
+  const isChristmas = activeSeason === 'christmas-2026' && activeCampaign.animations.heroDecorations;
+  const isNewYear = activeSeason === 'new-year-2027' && activeCampaign.animations.heroDecorations;
 
   const iconSizes = {
     sm: 'w-8 h-8',
@@ -32,34 +37,34 @@ export const Logo: React.FC<LogoProps> = ({
   };
 
   const textSizes = {
-    sm: 'text-base font-extrabold',
-    md: 'text-lg md:text-xl font-extrabold',
+    sm: 'text-sm sm:text-base font-extrabold',
+    md: 'text-base sm:text-lg md:text-xl font-extrabold',
     lg: 'text-2xl md:text-3xl font-extrabold',
   };
 
   const subTextSizes = {
     sm: 'text-[9px]',
-    md: 'text-[10px] tracking-wider',
+    md: 'text-[9px] sm:text-[10px] tracking-wider',
     lg: 'text-xs tracking-widest',
   };
 
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-2.5 sm:gap-3 group select-none transition-transform duration-200 active:scale-95 shrink-0 ${className}`}
+      className={`inline-flex items-center gap-2 sm:gap-3 group select-none transition-transform duration-200 active:scale-95 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded-full ${className}`}
       aria-label="Little Flowers Preschool Homepage"
     >
-      {/* Official School Emblem Badge with optional subtle seasonal gold star */}
+      {/* Official School Emblem Badge with season-appropriate subtle pin */}
       <div className="relative flex-shrink-0">
         <div
           className={`relative ${iconSizes[size]} rounded-full overflow-hidden shadow-sm ring-2 ${
-            showSeasonalStar
+            isChristmas || isNewYear
               ? isWhite
                 ? 'ring-xmas-gold/90 shadow-md'
-                : 'ring-xmas-gold/80 group-hover:ring-xmas-burgundy shadow-sm'
+                : 'ring-brand-accent/80 group-hover:ring-brand-cta shadow-sm'
               : isWhite
               ? 'ring-white/80 shadow-md'
-              : 'ring-coral/40 group-hover:ring-coral shadow-sm'
+              : 'ring-brand-secondary/70 group-hover:ring-brand shadow-sm'
           } transition-all duration-300 group-hover:scale-105 bg-[#C3986B]`}
         >
           <Image
@@ -71,12 +76,14 @@ export const Logo: React.FC<LogoProps> = ({
             className="w-full h-full object-cover"
           />
         </div>
-        {showSeasonalStar && (
-          <span
-            className="absolute -top-1 -right-1 drop-shadow-sm pointer-events-none"
-            aria-hidden="true"
-          >
+        {isChristmas && (
+          <span className="absolute -top-1 -right-1 drop-shadow-sm pointer-events-none" aria-hidden="true">
             <GoldStarSvg size={size === 'lg' ? 18 : 13} color="#D6AD57" />
+          </span>
+        )}
+        {isNewYear && (
+          <span className="absolute -top-1 -right-1 drop-shadow-sm pointer-events-none" aria-hidden="true">
+            <PastelButterflySvg size={size === 'lg' ? 18 : 14} />
           </span>
         )}
       </div>
@@ -85,11 +92,7 @@ export const Logo: React.FC<LogoProps> = ({
       <div className="flex flex-col leading-tight">
         <span
           className={`font-heading tracking-tight transition-colors duration-200 ${
-            isWhite
-              ? 'text-white'
-              : showSeasonalStar
-              ? 'text-xmas-forest group-hover:text-xmas-burgundy'
-              : 'text-charcoal group-hover:text-coral'
+            isWhite ? 'text-white' : 'text-fg group-hover:text-brand-cta'
           } ${textSizes[size]}`}
         >
           Little Flowers
@@ -98,12 +101,8 @@ export const Logo: React.FC<LogoProps> = ({
           <span
             className={`${
               isWhite
-                ? showSeasonalStar
-                  ? 'text-xmas-gold-light'
-                  : 'text-white/85'
-                : showSeasonalStar
-                ? 'text-xmas-burgundy'
-                : 'text-coral-dark'
+                ? 'text-yellow-sunshine/95'
+                : 'text-brand-accent-text'
             } ${subTextSizes[size]}`}
           >
             Preschool
@@ -111,13 +110,13 @@ export const Logo: React.FC<LogoProps> = ({
           {showEst && (
             <>
               <span
-                className={`inline-block w-1 h-1 rounded-full ${
-                  isWhite ? 'bg-white/50' : 'bg-charcoal/30'
+                className={`hidden xs:inline-block w-1 h-1 rounded-full ${
+                  isWhite ? 'bg-white/50' : 'bg-fg-muted/40'
                 }`}
               />
               <span
-                className={`font-semibold ${
-                  isWhite ? 'text-white/75' : 'text-charcoal-muted'
+                className={`hidden sm:inline font-semibold ${
+                  isWhite ? 'text-white/75' : 'text-fg-muted'
                 } ${subTextSizes[size]}`}
               >
                 Est. 2010

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useCallback } from 'react';
 import Image from 'next/image';
-import { X, ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GalleryItem } from '@/types';
 import { useLanguage } from '@/context/LanguageContext';
 

@@ -2,10 +2,126 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* =========================================================
+   1. LIGHT MODE BASE TOKENS (PERMANENT LITTLE FLOWERS BRAND)
+   ========================================================= */
+:root,
+[data-theme-mode="light"] {
   --font-outfit: 'Outfit', sans-serif;
   --font-nunito: 'Nunito', sans-serif;
   --font-noto-sinhala: 'Noto Sans Sinhala', sans-serif;
+
+  --bg-primary: 255 249 241;        /* #FFF9F1 Warm Cream */
+  --bg-secondary: 255 241 232;      /* #FFF1E8 Soft Peach Cream */
+  --bg-surface: 255 255 255;        /* #FFFFFF Pure Surface */
+  --bg-elevated: 255 253 249;       /* #FFFDF9 Elevated Card */
+
+  --fg-primary: 48 47 52;           /* #302F34 Primary Ink */
+  --fg-secondary: 78 74 82;         /* #4E4A52 Body Text */
+  --fg-muted: 112 107 112;          /* #706B70 Muted Text */
+  --border-line: 233 223 212;       /* #E9DFD4 Border */
+
+  --brand-primary: 36 90 66;        /* #245A42 Botanical Primary */
+  --brand-primary-hover: 26 70 50;  /* #1A4632 */
+  --brand-primary-fg: 255 255 255;  /* #FFFFFF */
+  --brand-secondary: 233 164 155;   /* #E9A49B Warm Preschool Rose-Peach */
+  --brand-secondary-fg: 48 47 52;   /* #302F34 */
+  --brand-cta: 204 82 62;           /* #CC523E High-contrast Coral CTA */
+  --brand-cta-hover: 176 64 46;     /* #B0402E */
+  --brand-accent: 214 168 75;       /* #D6A84B Champagne Gold */
+  --brand-accent-text: 143 107 31;  /* #8F6B1F AA readable gold on cream */
+  --footer-bg: 31 74 55;            /* #1F4A37 Deep Botanical Footer */
+
+  --soft-pink: 249 220 229;         /* #F9DCE5 */
+  --soft-mint: 203 232 213;         /* #CBE8D5 */
+  --soft-sky: 217 236 250;          /* #D9ECFA */
+  --soft-yellow: 255 232 163;       /* #FFE8A3 */
+}
+
+/* =========================================================
+   2. DARK MODE BASE TOKENS (PERMANENT WARM BOTANICAL DARK)
+   ========================================================= */
+[data-theme-mode="dark"] {
+  --bg-primary: 16 31 27;           /* #101F1B Deep Botanical Night */
+  --bg-secondary: 23 41 35;         /* #172923 Secondary Botanical Surface */
+  --bg-surface: 30 51 43;           /* #1E332B Card Surface */
+  --bg-elevated: 38 61 52;          /* #263D34 Elevated Surface */
+
+  --fg-primary: 255 247 234;        /* #FFF7EA Warm Cream Text */
+  --fg-secondary: 229 224 214;      /* #E5E0D6 Readable Body Cream */
+  --fg-muted: 193 201 191;          /* #C1C9BF Soft Sage Muted */
+  --border-line: 56 80 68;          /* #385044 Botanical Border */
+
+  --brand-primary: 145 197 166;     /* #91C5A6 Luminous Mint Primary */
+  --brand-primary-hover: 165 212 184;
+  --brand-primary-fg: 16 31 27;     /* #101F1B High-contrast Ink on Mint */
+  --brand-secondary: 230 166 157;   /* #E6A69D Soft Peach Rose */
+  --brand-secondary-fg: 16 31 27;
+  --brand-cta: 185 73 58;           /* #B9493A Deep Warm Terracotta/Coral */
+  --brand-cta-hover: 158 58 45;
+  --brand-accent: 229 193 116;      /* #E5C174 Radiant Champagne Gold */
+  --brand-accent-text: 229 193 116; /* #E5C174 Accessible Gold on Dark */
+  --footer-bg: 11 23 19;            /* #0B1713 Deep Night Forest */
+
+  --soft-pink: 74 44 54;
+  --soft-mint: 34 66 53;
+  --soft-sky: 32 58 76;
+  --soft-yellow: 72 60 30;
+}
+
+/* =========================================================
+   3. SEASONAL OVERRIDES (DEC 2026 CHRISTMAS & JAN 2027 NEW YEAR)
+   ========================================================= */
+[data-theme-mode="light"][data-season="christmas-2026"] {
+  --bg-secondary: 244 248 251;      /* Soft Frosty Winter Blue-Cream */
+  --brand-primary: 18 61 50;        /* #123D32 Deep Forest Green */
+  --brand-primary-hover: 11 41 33;
+  --brand-cta: 142 38 59;           /* #8E263B Festive Burgundy */
+  --brand-cta-hover: 110 27 44;     /* #6E1B2C */
+  --brand-accent: 214 173 87;       /* #D6AD57 Champagne Gold */
+  --brand-accent-text: 138 104 28;
+  --border-line: 228 215 197;
+  --footer-bg: 18 61 50;            /* #123D32 */
+}
+
+[data-theme-mode="dark"][data-season="christmas-2026"] {
+  --bg-primary: 13 28 24;
+  --bg-secondary: 20 40 34;
+  --bg-surface: 27 50 42;
+  --bg-elevated: 35 63 53;
+  --brand-cta: 158 45 68;           /* Luminous Festive Burgundy in Dark */
+  --brand-cta-hover: 142 38 59;
+  --brand-accent: 229 193 116;      /* #E5C174 */
+  --brand-accent-text: 229 193 116;
+  --footer-bg: 10 24 20;
+}
+
+[data-theme-mode="light"][data-season="new-year-2027"] {
+  --bg-primary: 255 253 246;        /* #FFFDF6 Warm Ivory */
+  --bg-secondary: 242 250 243;      /* #F2FAF3 Fresh Pastel Green */
+  --bg-elevated: 255 247 242;       /* #FFF7F2 Soft Peach */
+  --border-line: 222 234 217;       /* #DEEAD9 */
+  --brand-primary: 36 90 66;        /* #245A42 Fresh Leaf Green */
+  --brand-cta: 36 90 66;
+  --brand-cta-hover: 26 70 50;
+  --brand-accent: 214 168 75;       /* #D6A84B */
+  --brand-accent-text: 138 104 28;
+  --footer-bg: 30 74 54;            /* #1E4A36 */
+}
+
+[data-theme-mode="dark"][data-season="new-year-2027"] {
+  --bg-primary: 16 31 27;           /* #101F1B Deep Botanical */
+  --bg-secondary: 22 43 35;         /* #162B23 */
+  --bg-surface: 30 53 44;           /* #1E352C */
+  --bg-elevated: 39 65 55;          /* #274137 */
+  --border-line: 57 83 71;          /* #395347 */
+  --brand-primary: 152 206 168;     /* #98CEA8 Soft New Year Emerald */
+  --brand-cta: 42 104 76;           /* #2A684C Deep Leaf Emerald with Cream Text */
+  --brand-cta-hover: 34 86 63;
+  --brand-secondary: 235 176 167;   /* #EBB0A7 Soft Peach */
+  --brand-accent: 229 193 116;      /* #E5C174 Champagne Gold */
+  --brand-accent-text: 229 193 116;
+  --footer-bg: 11 23 19;
 }
 
 @layer base {
@@ -15,45 +131,46 @@
   }
 
   body {
-    background-color: #FFF9F0;
-    color: #34333A;
-    font-family: var(--font-nunito), sans-serif;
+    background-color: rgb(var(--bg-primary));
+    color: rgb(var(--fg-primary));
+    font-family: var(--font-nunito), var(--font-noto-sinhala), sans-serif;
     overflow-x: hidden;
+    transition: background-color 250ms ease, color 250ms ease;
   }
 
-  /* Custom selection highlight */
   ::selection {
-    background-color: #F9DCE5;
-    color: #34333A;
+    background-color: rgb(var(--brand-accent) / 0.35);
+    color: rgb(var(--fg-primary));
   }
 }
 
-/* Custom Soft Scrollbar */
+/* Custom Theme-Aware Soft Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFF9F0;
+  background: rgb(var(--bg-primary));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #F28B78;
+  background: rgb(var(--brand-cta));
   border-radius: 9999px;
-  border: 2px solid #FFF9F0;
+  border: 2px solid rgb(var(--bg-primary));
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D96853;
+  background: rgb(var(--brand-cta-hover));
 }
 
-/* Subtle utility classes */
 .font-sinhala-text {
   font-family: var(--font-noto-sinhala), sans-serif;
   line-height: 1.7;
 }
 
-/* GPU-accelerated Lightweight Christmas Snowfall & Twinkle */
+/* =========================================================
+   4. GPU-ACCELERATED LIGHTWEIGHT AMBIENT SEASONAL ANIMATIONS
+   ========================================================= */
 @keyframes xmas-snowfall {
   0% {
     transform: translate3d(0, -10vh, 0) rotate(0deg);
@@ -84,6 +201,21 @@
   }
 }
 
+@keyframes seasonal-petal-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(18px, 32vh, 0) rotate(65deg);
+  }
+  66% {
+    transform: translate3d(-14px, 68vh, 0) rotate(140deg);
+  }
+  100% {
+    transform: translate3d(10px, 110vh, 0) rotate(215deg);
+  }
+}
+
 @keyframes xmas-twinkle {
   0%, 100% {
     opacity: 1;
@@ -109,6 +241,13 @@
   will-change: transform;
 }
 
+.animate-seasonal-petal {
+  animation-name: seasonal-petal-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
 .animate-xmas-twinkle {
   animation: xmas-twinkle 3.2s ease-in-out infinite;
 }
@@ -122,12 +261,14 @@
     scroll-behavior: auto;
   }
 
+  .seasonal-particles-layer,
   .xmas-snowfall-layer {
     display: none !important;
   }
 
   .animate-xmas-snow,
   .animate-xmas-snow-gentle,
+  .animate-seasonal-petal,
   .animate-xmas-twinkle,
   .animate-xmas-twinkle-delayed,
   .animate-float-slow,

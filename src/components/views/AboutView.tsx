@@ -24,39 +24,38 @@ export function AboutView() {
   const a = t.aboutPage;
 
   const valueIcons = [
-    <Heart key="heart" className="w-6 h-6 text-coral" />,
-    <Shield key="shield" className="w-6 h-6 text-emerald-600" />,
-    <Sparkles key="sparkles" className="w-6 h-6 text-yellow-dark" />,
-    <Compass key="compass" className="w-6 h-6 text-blue-600" />,
-    <Smile key="smile" className="w-6 h-6 text-pink-dark" />,
-    <Users key="users" className="w-6 h-6 text-purple-600" />,
+    <Heart key="heart" className="w-6 h-6 text-brand-cta" />,
+    <Shield key="shield" className="w-6 h-6 text-brand" />,
+    <Sparkles key="sparkles" className="w-6 h-6 text-brand-accent-text" />,
+    <Compass key="compass" className="w-6 h-6 text-brand" />,
+    <Smile key="smile" className="w-6 h-6 text-brand-cta" />,
+    <Users key="users" className="w-6 h-6 text-brand-accent-text" />,
   ];
 
   return (
-    <div className="pt-24 lg:pt-32 pb-20">
+    <div className="pt-24 lg:pt-32 pb-20 bg-canvas transition-colors duration-300">
       {/* Hero Banner */}
-      <section className="bg-cream py-16 sm:py-24 relative overflow-hidden border-b border-charcoal/5">
+      <section className="bg-canvas-alt py-16 sm:py-24 relative overflow-hidden border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-charcoal/10 shadow-sm text-xs sm:text-sm font-heading font-bold text-coral uppercase tracking-wider mb-6">
-            <FlowerIcon size={16} color="#F28B78" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface border border-line shadow-sm text-xs sm:text-sm font-heading font-bold text-brand-accent-text uppercase tracking-wider mb-6">
+            <FlowerIcon size={16} color="currentColor" />
             <span>{a.badge}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-charcoal tracking-tight max-w-4xl mx-auto leading-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-fg tracking-tight max-w-4xl mx-auto leading-tight">
             {a.heroTitle}
           </h1>
 
-          <p className="mt-6 text-lg sm:text-xl text-charcoal-light font-body max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg sm:text-xl text-fg-secondary font-body max-w-2xl mx-auto leading-relaxed">
             {a.heroSubtitle}
           </p>
         </div>
       </section>
 
       {/* Story & Heritage Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-canvas">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Story Content */}
             <div className="lg:col-span-7">
               <SectionHeader
                 badge={a.storyBadge}
@@ -66,45 +65,43 @@ export function AboutView() {
                 className="mb-6"
               />
 
-              <div className="space-y-5 text-charcoal-light font-body text-base sm:text-lg leading-relaxed">
+              <div className="space-y-5 text-fg-secondary font-body text-base sm:text-lg leading-relaxed">
                 <p>{a.storyP1}</p>
                 <p>{a.storyP2}</p>
               </div>
 
-              {/* Establishment Highlights */}
               <div className="mt-8 grid grid-cols-2 gap-4">
-                <div className="p-5 rounded-2xl bg-cream border border-charcoal/5">
-                  <div className="flex items-center gap-2 text-coral font-heading font-bold text-2xl sm:text-3xl mb-1">
+                <div className="p-5 rounded-2xl bg-surface border border-line shadow-sm">
+                  <div className="flex items-center gap-2 text-brand-cta font-heading font-bold text-2xl sm:text-3xl mb-1">
                     <Calendar className="w-6 h-6" />
                     <span>2010</span>
                   </div>
-                  <span className="text-xs uppercase font-bold tracking-wider text-charcoal-muted">
+                  <span className="text-xs uppercase font-bold tracking-wider text-fg-muted">
                     {isSinhala ? 'ආරම්භක වසර' : 'Established Year'}
                   </span>
-                  <p className="text-xs text-charcoal-light mt-1">
+                  <p className="text-xs text-fg-secondary mt-1">
                     {isSinhala ? 'මාකොළ දකුණේ පිහිටි' : 'Founded in Makola South'}
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-cream border border-charcoal/5">
-                  <div className="flex items-center gap-2 text-yellow-dark font-heading font-bold text-2xl sm:text-3xl mb-1">
+                <div className="p-5 rounded-2xl bg-surface border border-line shadow-sm">
+                  <div className="flex items-center gap-2 text-brand-accent-text font-heading font-bold text-2xl sm:text-3xl mb-1">
                     <Sparkles className="w-6 h-6" />
                     <span>14+ {isSinhala ? 'වසරක්' : 'Years'}</span>
                   </div>
-                  <span className="text-xs uppercase font-bold tracking-wider text-charcoal-muted">
+                  <span className="text-xs uppercase font-bold tracking-wider text-fg-muted">
                     {isSinhala ? 'අඛණ්ඩ කැපවීම' : 'Continuous Dedication'}
                   </span>
-                  <p className="text-xs text-charcoal-light mt-1">
+                  <p className="text-xs text-fg-secondary mt-1">
                     {isSinhala ? 'දෙමාපිය විශ්වාසය' : 'Parental Trust & Heritage'}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Authentic Photograph */}
+            {/* Authentic School Photograph */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-4xl overflow-hidden shadow-2xl border-8 border-white bg-white aspect-[4/3] group">
-                {/* School Seal Badge */}
+              <div className="relative rounded-4xl overflow-hidden shadow-2xl border-8 border-surface bg-surface aspect-[4/3] group">
                 <div className="absolute top-4 left-4 z-10 w-14 h-14 rounded-full overflow-hidden shadow-xl ring-2 ring-white/90 bg-[#C3986B]">
                   <Image
                     src="/images/little-flowers-logo-badge.png"
@@ -121,12 +118,12 @@ export function AboutView() {
                   sizes="(max-width: 1024px) 100vw, 500px"
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <p className="text-sm font-heading font-bold">
                     {isSinhala ? 'මාකොළ ලිට්ල් ෆ්ලවර්ස් පෙර පාසල් නිල ඇඳුම' : 'Official Little Flowers Preschool Uniform'}
                   </p>
-                  <p className="text-xs text-white/80">
+                  <p className="text-xs text-white/85">
                     {isSinhala ? 'ආදරය, විනය සහ සතුට කැටිවූ දරුවන්' : 'Nurtured with love, joy and gentle guidance'}
                   </p>
                 </div>
@@ -137,28 +134,29 @@ export function AboutView() {
       </section>
 
       {/* Leadership & Educator Note */}
-      <section className="py-20 bg-cream relative overflow-hidden">
+      <section className="py-20 bg-canvas-alt relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto bg-white rounded-4xl p-8 sm:p-12 border border-charcoal/5 shadow-xl relative">
+          <div className="max-w-4xl mx-auto bg-surface rounded-4xl p-8 sm:p-12 border border-line shadow-xl relative">
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-coral/10 border-2 border-coral/30 flex items-center justify-center text-coral shrink-0 shadow-sm">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-pastel-pink border-2 border-brand-secondary/50 flex items-center justify-center text-fg shrink-0 shadow-sm">
                 <GraduationCap className="w-12 h-12" />
               </div>
 
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream text-coral-dark text-xs font-heading font-bold uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-elevated border border-line text-brand-accent-text text-xs font-heading font-bold uppercase tracking-wider mb-2">
                   <span>{a.leadershipBadge}</span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-heading font-bold text-charcoal mb-2">
+                <h3 className="text-2xl sm:text-3xl font-heading font-bold text-fg mb-2">
                   {isSinhala ? schoolInfo.principal.name.si : schoolInfo.principal.name.en}
                 </h3>
 
-                <p className="text-xs sm:text-sm font-semibold text-coral-dark mb-4">
-                  {isSinhala ? schoolInfo.principal.role.si : schoolInfo.principal.role.en} • {isSinhala ? schoolInfo.principal.qualifications.si : schoolInfo.principal.qualifications.en}
+                <p className="text-xs sm:text-sm font-semibold text-brand-accent-text mb-4">
+                  {isSinhala ? schoolInfo.principal.role.si : schoolInfo.principal.role.en} •{' '}
+                  {isSinhala ? schoolInfo.principal.qualifications.si : schoolInfo.principal.qualifications.en}
                 </p>
 
-                <p className="text-charcoal-light font-body text-base leading-relaxed">
+                <p className="text-fg-secondary font-body text-base leading-relaxed">
                   {a.leadershipDesc}
                 </p>
               </div>
@@ -168,7 +166,7 @@ export function AboutView() {
       </section>
 
       {/* Educational Philosophy */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-canvas">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge={a.philosophyBadge}
@@ -177,14 +175,14 @@ export function AboutView() {
             badgeColor="pink"
           />
 
-          <div className="mt-8 max-w-3xl mx-auto text-center text-charcoal-light font-body text-base sm:text-lg leading-relaxed">
+          <div className="mt-8 max-w-3xl mx-auto text-center text-fg-secondary font-body text-base sm:text-lg leading-relaxed">
             <p>{a.philosophyP2}</p>
           </div>
         </div>
       </section>
 
       {/* Core Values Grid */}
-      <section className="py-20 bg-cream">
+      <section className="py-20 bg-canvas-alt">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge={a.valuesBadge}
@@ -196,15 +194,15 @@ export function AboutView() {
             {a.values.map((v, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-3xl p-6 sm:p-8 border border-charcoal/5 shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
+                className="bg-surface rounded-3xl p-6 sm:p-8 border border-line shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
               >
-                <div className="p-3 rounded-2xl bg-cream-50 w-fit mb-4">
+                <div className="p-3 rounded-2xl bg-surface-elevated border border-line w-fit mb-4">
                   {valueIcons[idx]}
                 </div>
-                <h4 className="font-heading font-bold text-lg sm:text-xl text-charcoal mb-2">
+                <h4 className="font-heading font-bold text-lg sm:text-xl text-fg mb-2">
                   {v.title}
                 </h4>
-                <p className="font-body text-charcoal-light text-sm leading-relaxed">
+                <p className="font-body text-fg-secondary text-sm leading-relaxed">
                   {v.desc}
                 </p>
               </div>
@@ -214,7 +212,7 @@ export function AboutView() {
       </section>
 
       {/* Learning Environment Showcase */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-canvas">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6">
@@ -226,7 +224,7 @@ export function AboutView() {
                 className="mb-6"
               />
 
-              <div className="space-y-4 text-charcoal-light font-body text-base sm:text-lg leading-relaxed">
+              <div className="space-y-4 text-fg-secondary font-body text-base sm:text-lg leading-relaxed">
                 <p>{a.environmentP1}</p>
                 <p>{a.environmentP2}</p>
               </div>
@@ -234,7 +232,7 @@ export function AboutView() {
               <div className="mt-8">
                 <Link
                   href="/gallery"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-coral text-white font-heading font-bold text-sm shadow-md hover:bg-coral-dark transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-cta hover:bg-brand-cta-hover text-white font-heading font-bold text-sm shadow-md transition-all min-h-[44px]"
                 >
                   <span>{isSinhala ? 'ඡායාරූප ගැලරිය නරඹන්න' : 'Explore Campus Gallery'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -243,7 +241,7 @@ export function AboutView() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative rounded-4xl overflow-hidden shadow-2xl border-8 border-cream bg-white aspect-[4/3] group">
+              <div className="relative rounded-4xl overflow-hidden shadow-2xl border-8 border-surface bg-surface aspect-[4/3] group">
                 <Image
                   src="/images/opt-preschool-entrance-sign.jpg"
                   alt="Little Flowers Preschool garden playground and entrance in Makola"

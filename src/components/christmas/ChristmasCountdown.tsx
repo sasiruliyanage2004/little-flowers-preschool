@@ -4,10 +4,10 @@ import React, { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { CalendarHeart, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { useTheme } from '@/context/ThemeContext';
 import {
   ChristmasCountdownSnapshot,
   getSriLankaChristmasCountdown,
-  isFeatureEnabled,
 } from '@/config/seasonalTheme';
 import { christmasContent } from '@/data/christmasContent';
 import { GoldStarSvg } from './ChristmasIllustrations';
@@ -22,18 +22,25 @@ export const ChristmasCountdown: React.FC<ChristmasCountdownProps> = ({
   className = '',
 }) => {
   const { language, isSinhala } = useLanguage();
+  const { activeSeason, activeCampaign } = useTheme();
   const prefersReducedMotion = useReducedMotion();
   const content = christmasContent[language].countdown;
+
+  const isCountdownAllowed =
+    activeSeason === 'christmas-2026' && activeCampaign.animations.countdownEnabled;
 
   const [snapshot, setSnapshot] = useState<ChristmasCountdownSnapshot | null>(null);
 
   useEffect(() => {
-    if (!isFeatureEnabled('countdown')) return;
+    if (!isCountdownAllowed) {
+      setSnapshot(null);
+      return;
+    }
 
     const initial = getSriLankaChristmasCountdown();
     setSnapshot(initial);
 
-    // Automatically stop timer once Christmas Day arrives
+    // Stop live interval automatically when Christmas Day arrives
     if (initial.status !== 'countdown') {
       return;
     }
@@ -48,15 +55,15 @@ export const ChristmasCountdown: React.FC<ChristmasCountdownProps> = ({
     }, intervalMs);
 
     return () => window.clearInterval(timer);
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, isCountdownAllowed]);
 
-  if (!isFeatureEnabled('countdown')) {
+  // Never render Christmas countdown outside the Christmas campaign (e.g., strictly hidden in January!)
+  if (!isCountdownAllowed) {
     return null;
   }
 
   if (!snapshot) {
     if (variant === 'compact') return null;
-    // Reserve exact height prior to client mount to preserve 0 layout shift (CLS)
     return (
       <div
         className={`rounded-3xl bg-gradient-to-br from-xmas-forest via-xmas-forest-light to-xmas-forest-deep p-5 sm:p-7 border border-xmas-gold/40 min-h-[164px] lg:min-h-[116px] shadow-xl ${className}`}
@@ -65,7 +72,6 @@ export const ChristmasCountdown: React.FC<ChristmasCountdownProps> = ({
     );
   }
 
-  // Celebratory greeting once target date arrives or passes
   if (snapshot.status === 'christmas-day' || snapshot.status === 'post-christmas') {
     const title =
       snapshot.status === 'christmas-day'

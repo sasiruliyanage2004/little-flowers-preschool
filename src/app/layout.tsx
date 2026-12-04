@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from 'next';
 import { Outfit, Nunito, Noto_Sans_Sinhala } from 'next/font/google';
 import './globals.css';
+import { ThemeProvider } from '@/context/ThemeContext';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { SnowfallEffect } from '@/components/christmas/SnowfallEffect';
-import { schoolInfo } from '@/data/siteContent';
+import { SeasonalOverlayEffect } from '@/components/christmas/SnowfallEffect';
+import { DevThemePreviewBar } from '@/components/dev/DevThemePreviewBar';
+import {
+  resolveActiveCampaign,
+  seasonalCampaigns,
+  THEME_PREFERENCE_STORAGE_KEY,
+} from '@/config/seasonalCampaigns';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -28,7 +34,10 @@ const notoSinhala = Noto_Sans_Sinhala({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#FFF9F0',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FFF9F1' },
+    { media: '(prefers-color-scheme: dark)', color: '#101F1B' },
+  ],
   width: 'device-width',
   initialScale: 1,
 };
@@ -97,11 +106,51 @@ export const metadata: Metadata = {
   },
 };
 
+const ACTIVE_CAMPAIGN_RANGES_JSON = JSON.stringify(
+  seasonalCampaigns
+    .filter((c) => c.enabled)
+    .map((c) => ({ id: c.id, s: c.startDate, e: c.endDate, p: c.priority }))
+);
+
+/**
+ * Synchronous bootstrap script injected into <head> to prevent theme & seasonal flash (FOUC).
+ * Derives campaign windows directly from the single source of truth `seasonalCampaigns`.
+ */
+const THEME_BOOTSTRAP_SCRIPT = `
+(function() {
+  try {
+    var raw = localStorage.getItem('${THEME_PREFERENCE_STORAGE_KEY}');
+    var pref = (raw === 'light' || raw === 'dark' || raw === 'system') ? raw : 'system';
+    var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var mode = pref === 'dark' ? 'dark' : (pref === 'light' ? 'light' : (sysDark ? 'dark' : 'light'));
+    var root = document.documentElement;
+    root.classList.toggle('dark', mode === 'dark');
+    root.dataset.themeMode = mode;
+    root.style.colorScheme = mode;
+    var colombo = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    var list = ${ACTIVE_CAMPAIGN_RANGES_JSON};
+    var season = 'default';
+    var bestP = -1;
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (colombo >= item.s && colombo <= item.e && item.p > bestP) {
+        bestP = item.p;
+        season = item.id;
+      }
+    }
+    root.dataset.season = season;
+  } catch (e) {}
+})();
+`.trim();
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const ssrCampaign = resolveActiveCampaign();
+  const isDev = process.env.NODE_ENV === 'development';
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': ['Preschool', 'EducationalOrganization', 'ChildCare'],
@@ -132,8 +181,15 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${outfit.variable} ${nunito.variable} ${notoSinhala.variable}`}>
+    <html
+      lang="en"
+      data-theme-mode="light"
+      data-season={ssrCampaign.id}
+      suppressHydrationWarning
+      className={`${outfit.variable} ${nunito.variable} ${notoSinhala.variable}`}
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -142,13 +198,16 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-body text-charcoal bg-cream min-h-screen flex flex-col antialiased">
-        <LanguageProvider>
-          <SnowfallEffect />
-          <Navbar />
-          <main className="flex-grow">{children}</main>
-          <Footer />
-        </LanguageProvider>
+      <body className="font-body text-fg bg-canvas min-h-screen flex flex-col antialiased">
+        <ThemeProvider>
+          <LanguageProvider>
+            <SeasonalOverlayEffect />
+            <Navbar />
+            <main className="flex-grow">{children}</main>
+            <Footer />
+            {isDev && <DevThemePreviewBar />}
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

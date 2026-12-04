@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,10 +10,38 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Dynamic Semantic Theme Tokens (driven by Light/Dark x Active Season CSS variables)
+        canvas: "rgb(var(--bg-primary) / <alpha-value>)",
+        "canvas-alt": "rgb(var(--bg-secondary) / <alpha-value>)",
+        surface: "rgb(var(--bg-surface) / <alpha-value>)",
+        "surface-elevated": "rgb(var(--bg-elevated) / <alpha-value>)",
+        fg: "rgb(var(--fg-primary) / <alpha-value>)",
+        "fg-secondary": "rgb(var(--fg-secondary) / <alpha-value>)",
+        "fg-muted": "rgb(var(--fg-muted) / <alpha-value>)",
+        line: "rgb(var(--border-line) / <alpha-value>)",
+        brand: {
+          DEFAULT: "rgb(var(--brand-primary) / <alpha-value>)",
+          hover: "rgb(var(--brand-primary-hover) / <alpha-value>)",
+          fg: "rgb(var(--brand-primary-fg) / <alpha-value>)",
+          secondary: "rgb(var(--brand-secondary) / <alpha-value>)",
+          "secondary-fg": "rgb(var(--brand-secondary-fg) / <alpha-value>)",
+          cta: "rgb(var(--brand-cta) / <alpha-value>)",
+          "cta-hover": "rgb(var(--brand-cta-hover) / <alpha-value>)",
+          accent: "rgb(var(--brand-accent) / <alpha-value>)",
+          "accent-text": "rgb(var(--brand-accent-text) / <alpha-value>)",
+          footer: "rgb(var(--footer-bg) / <alpha-value>)",
+        },
+        pastel: {
+          pink: "rgb(var(--soft-pink) / <alpha-value>)",
+          mint: "rgb(var(--soft-mint) / <alpha-value>)",
+          sky: "rgb(var(--soft-sky) / <alpha-value>)",
+          yellow: "rgb(var(--soft-yellow) / <alpha-value>)",
+        },
+        // Static Brand & Accent Reference Tokens (preserved for illustrations & fixed visual anchors)
         cream: {
           50: "#FFFDF9",
-          DEFAULT: "#FFF9F0",
-          100: "#FDF4E3",
+          DEFAULT: "#FFF9F1",
+          100: "#FFF1E8",
           200: "#FBEACB",
         },
         pink: {
@@ -22,14 +51,14 @@ const config: Config = {
         },
         coral: {
           light: "#F7B2A4",
-          DEFAULT: "#F28B78",
+          DEFAULT: "#E9A49B",
           dark: "#D96853",
           deep: "#C44F3A",
         },
         yellow: {
           sunshine: "#FFD66B",
           light: "#FFE396",
-          dark: "#E8B838",
+          dark: "#D6A84B",
         },
         mint: {
           soft: "#CBE8D5",
@@ -42,10 +71,10 @@ const config: Config = {
           dark: "#9BCBF0",
         },
         charcoal: {
-          DEFAULT: "#34333A",
+          DEFAULT: "#302F34",
           light: "#5A5862",
-          muted: "#7E7B8A",
-          border: "#E7E4EB",
+          muted: "#706B70",
+          border: "#E9DFD4",
         },
         xmas: {
           forest: {
@@ -63,15 +92,24 @@ const config: Config = {
             soft: "#F8E8EC",
           },
           gold: {
-            deep: "#946D1B",
+            deep: "#8F6B1F",
             DEFAULT: "#D6AD57",
-            light: "#EBD08B",
+            light: "#E5C174",
             glow: "#FFE69C",
           },
           winter: {
             DEFAULT: "#DCEFFA",
             soft: "#EEF7FD",
           },
+        },
+        newyear: {
+          ivory: "#FFFDF6",
+          peach: "#FFF1E8",
+          "peach-accent": "#E9A49B",
+          "pastel-green": "#DDF2E3",
+          "floral-pink": "#FADEE7",
+          gold: "#D6A84B",
+          sky: "#DCEFFA",
         },
       },
       fontFamily: {

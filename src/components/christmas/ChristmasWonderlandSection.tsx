@@ -16,12 +16,9 @@ import {
   Palette,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import { isFeatureEnabled } from '@/config/seasonalTheme';
-import {
-  christmasContent,
-  christmasShowcaseItems,
-  ChristmasShowcaseItem,
-} from '@/data/christmasContent';
+import { useTheme } from '@/context/ThemeContext';
+import { christmasContent, christmasShowcaseItems } from '@/data/christmasContent';
+import { newYear2027Content, newYearShowcaseItems, SeasonalIllustrationKey } from '@/data/seasonalContent';
 import {
   ChristmasTreeIllustration,
   ChristmasWreathIllustration,
@@ -31,10 +28,18 @@ import {
   GoldStarSvg,
   PineGarlandCorner,
 } from './ChristmasIllustrations';
+import {
+  BlossomBranchCorner,
+  GardenFriendshipIllustration,
+  NewYearFloraIllustration,
+  PastelButterflySvg,
+  SpringBuntingGarland,
+  SunriseSunIllustration,
+} from './NewYearIllustrations';
 import { ChristmasCountdown } from './ChristmasCountdown';
 
-const IllustrationRenderer: React.FC<{
-  type?: ChristmasShowcaseItem['illustrationType'];
+const SeasonalIllustrationArtwork: React.FC<{
+  type?: SeasonalIllustrationKey;
   className?: string;
 }> = ({ type, className = 'w-full h-full' }) => {
   switch (type) {
@@ -45,31 +50,49 @@ const IllustrationRenderer: React.FC<{
     case 'winter-storytime':
       return <CuteSnowmanIllustration className={className} />;
     case 'giving-joy':
-    default:
       return <GiftBoxClusterIllustration className={className} />;
+    case 'newyear-sunshine':
+      return <SunriseSunIllustration className={className} />;
+    case 'newyear-creativity':
+      return <NewYearFloraIllustration className={className} />;
+    case 'newyear-friendship':
+      return <GardenFriendshipIllustration className={className} />;
+    case 'newyear-garden':
+    default:
+      return <SunriseSunIllustration className={className} />;
   }
 };
 
 export const ChristmasWonderlandSection: React.FC = () => {
   const { language, isSinhala } = useLanguage();
+  const { activeSeason, activeCampaign } = useTheme();
   const prefersReducedMotion = useReducedMotion();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  const sectionCopy = christmasContent[language].section;
+  const isChristmas = activeSeason === 'christmas-2026';
+  const isNewYear = activeSeason === 'new-year-2027';
+  const shouldRenderSection =
+    (isChristmas || isNewYear) && activeCampaign.visibility.seasonalSection;
+
+  const items = isNewYear ? newYearShowcaseItems : christmasShowcaseItems;
+  const sectionCopy = isNewYear
+    ? newYear2027Content[language].section
+    : christmasContent[language].section;
 
   const handleClose = useCallback(() => setSelectedIndex(null), []);
   const handleNext = useCallback(() => {
-    setSelectedIndex((prev) =>
-      prev !== null ? (prev + 1) % christmasShowcaseItems.length : 0
-    );
-  }, []);
+    setSelectedIndex((prev) => (prev !== null ? (prev + 1) % items.length : 0));
+  }, [items.length]);
   const handlePrev = useCallback(() => {
     setSelectedIndex((prev) =>
-      prev !== null
-        ? (prev - 1 + christmasShowcaseItems.length) % christmasShowcaseItems.length
-        : 0
+      prev !== null ? (prev - 1 + items.length) % items.length : 0
     );
-  }, []);
+  }, [items.length]);
+
+  // Reset modal if season switches automatically while open
+  useEffect(() => {
+    setSelectedIndex(null);
+  }, [activeSeason]);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -88,44 +111,57 @@ export const ChristmasWonderlandSection: React.FC = () => {
     };
   }, [selectedIndex, handleClose, handleNext, handlePrev]);
 
-  if (!isFeatureEnabled('christmasSection')) {
+  if (!shouldRenderSection) {
     return null;
   }
 
-  const activeItem =
-    selectedIndex !== null ? christmasShowcaseItems[selectedIndex] : null;
+  const activeItem = selectedIndex !== null ? items[selectedIndex] : null;
+  const sectionId = isNewYear ? 'new-year-wonderland' : 'christmas-wonderland';
+  const headingId = `${sectionId}-heading`;
 
   return (
     <>
       <section
-        id="christmas-wonderland"
-        aria-labelledby="christmas-wonderland-heading"
-        className="py-16 sm:py-24 bg-gradient-to-b from-xmas-winter-soft via-cream to-cream relative overflow-hidden border-b border-xmas-gold/25"
+        id={sectionId}
+        aria-labelledby={headingId}
+        className="py-16 sm:py-24 bg-gradient-to-b from-canvas-alt via-canvas to-canvas relative overflow-hidden border-b border-line transition-colors duration-300"
       >
-        {/* Top Fairy Lights Strand */}
-        {isFeatureEnabled('decorations') && (
-          <div className="absolute top-0 inset-x-0 z-10 opacity-90 pointer-events-none">
-            <FairyLightsGarland />
-          </div>
-        )}
-
-        {/* Periphery Pine Bough Corners (Large Desktop Margin Only so cards never get crowded) */}
-        {isFeatureEnabled('decorations') && (
+        {/* Seasonal Top Garland + Corner Illustrations */}
+        {activeCampaign.animations.heroDecorations && (
           <>
-            <PineGarlandCorner
-              side="left"
-              className="hidden xl:block absolute top-0 left-0 w-36 2xl:w-44 h-auto opacity-80 z-0"
-            />
-            <PineGarlandCorner
-              side="right"
-              className="hidden xl:block absolute top-0 right-0 w-36 2xl:w-44 h-auto opacity-80 z-0"
-            />
+            <div className="absolute top-0 inset-x-0 z-10 opacity-90 pointer-events-none">
+              {isNewYear ? <SpringBuntingGarland /> : <FairyLightsGarland />}
+            </div>
+
+            {isNewYear ? (
+              <>
+                <BlossomBranchCorner
+                  side="left"
+                  className="hidden xl:block absolute top-0 left-0 w-36 2xl:w-44 h-auto opacity-85 z-0"
+                />
+                <BlossomBranchCorner
+                  side="right"
+                  className="hidden xl:block absolute top-0 right-0 w-36 2xl:w-44 h-auto opacity-85 z-0"
+                />
+              </>
+            ) : (
+              <>
+                <PineGarlandCorner
+                  side="left"
+                  className="hidden xl:block absolute top-0 left-0 w-36 2xl:w-44 h-auto opacity-80 z-0"
+                />
+                <PineGarlandCorner
+                  side="right"
+                  className="hidden xl:block absolute top-0 right-0 w-36 2xl:w-44 h-auto opacity-80 z-0"
+                />
+              </>
+            )}
           </>
         )}
 
         {/* Soft ambient glow accents */}
-        <div className="absolute top-24 -left-16 w-72 h-72 rounded-full bg-xmas-winter/60 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-16 -right-16 w-80 h-80 rounded-full bg-xmas-gold/15 blur-3xl pointer-events-none" />
+        <div className="absolute top-24 -left-16 w-72 h-72 rounded-full bg-pastel-sky/40 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-16 -right-16 w-80 h-80 rounded-full bg-brand-accent/15 blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-4 sm:pt-6">
           {/* 1. Section Header */}
@@ -136,16 +172,20 @@ export const ChristmasWonderlandSection: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="text-center max-w-3xl mx-auto mb-10 sm:mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-xmas-forest text-xmas-gold-light border border-xmas-gold/50 shadow-sm text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
-              <GoldStarSvg size={15} />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-elevated text-brand-accent-text border border-brand-accent/40 shadow-sm text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
+              {isNewYear ? (
+                <PastelButterflySvg size={17} />
+              ) : (
+                <GoldStarSvg size={15} />
+              )}
               <span className={isSinhala ? 'font-sinhala normal-case tracking-normal' : 'font-heading'}>
                 {sectionCopy.badge}
               </span>
             </div>
 
             <h2
-              id="christmas-wonderland-heading"
-              className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold text-xmas-forest tracking-tight leading-tight ${
+              id={headingId}
+              className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold text-fg tracking-tight leading-tight ${
                 isSinhala ? 'font-sinhala leading-[1.25]' : 'font-heading'
               }`}
             >
@@ -153,7 +193,7 @@ export const ChristmasWonderlandSection: React.FC = () => {
             </h2>
 
             <p
-              className={`mt-4 text-base sm:text-lg text-charcoal-light leading-relaxed max-w-2xl mx-auto ${
+              className={`mt-4 text-base sm:text-lg text-fg-secondary leading-relaxed max-w-2xl mx-auto ${
                 isSinhala ? 'font-sinhala' : 'font-body'
               }`}
             >
@@ -161,20 +201,22 @@ export const ChristmasWonderlandSection: React.FC = () => {
             </p>
           </motion.div>
 
-          {/* 2. Responsive Sri Lanka Timezone Christmas Countdown */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mb-10 sm:mb-12 max-w-5xl mx-auto"
-          >
-            <ChristmasCountdown variant="card" />
-          </motion.div>
+          {/* 2. Christmas Countdown (Strictly Rendered in December Christmas Only) */}
+          {isChristmas && activeCampaign.animations.countdownEnabled && (
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="mb-10 sm:mb-12 max-w-5xl mx-auto"
+            >
+              <ChristmasCountdown variant="card" />
+            </motion.div>
+          )}
 
-          {/* 3. Authentic + Illustrated Holiday Gallery Grid */}
+          {/* 3. Authentic + Illustrated Seasonal Gallery Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-            {christmasShowcaseItems.map((item, idx) => {
+            {items.map((item, idx) => {
               const isPhoto = item.mediaType === 'photo' && item.imageSrc;
 
               return (
@@ -187,14 +229,14 @@ export const ChristmasWonderlandSection: React.FC = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.25) }}
                   aria-label={`${item.title[language]} — ${sectionCopy.viewItem}`}
-                  className="group text-left bg-white rounded-3xl overflow-hidden border border-xmas-forest/10 hover:border-xmas-gold shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col focus:outline-none focus-visible:ring-4 focus-visible:ring-xmas-gold"
+                  className="group text-left bg-surface rounded-3xl overflow-hidden border border-line hover:border-brand-accent shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent"
                 >
                   {/* Visual Canvas */}
                   <div
                     className={`relative w-full aspect-[4/3] overflow-hidden ${
                       isPhoto
-                        ? 'bg-charcoal/5'
-                        : 'bg-gradient-to-br from-xmas-winter-soft via-cream to-xmas-winter/60 flex items-center justify-center p-6'
+                        ? 'bg-canvas-alt'
+                        : 'bg-gradient-to-br from-canvas-alt via-surface-elevated to-pastel-sky/35 dark:from-surface-elevated dark:via-surface dark:to-canvas-alt flex items-center justify-center p-6'
                     }`}
                   >
                     {isPhoto && item.imageSrc ? (
@@ -206,50 +248,52 @@ export const ChristmasWonderlandSection: React.FC = () => {
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
                           className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-xmas-forest/50 via-transparent to-transparent opacity-60 group-hover:opacity-75 transition-opacity" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-75 transition-opacity" />
                       </>
                     ) : (
                       <div className="w-44 h-44 sm:w-48 sm:h-48 transition-transform duration-500 group-hover:scale-105">
-                        <IllustrationRenderer type={item.illustrationType} />
+                        <SeasonalIllustrationArtwork
+                          type={item.illustrationType as SeasonalIllustrationKey}
+                        />
                       </div>
                     )}
 
                     {/* Top Left Type Tag */}
                     <div className="absolute top-3.5 left-3.5 z-10">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm backdrop-blur-md ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm backdrop-blur-md text-white ${
                           isPhoto
-                            ? 'bg-xmas-forest/90 text-white border border-xmas-gold/40'
-                            : 'bg-xmas-burgundy text-white'
+                            ? 'bg-xmas-forest/90 border border-xmas-gold/40'
+                            : 'bg-brand-cta'
                         } ${isSinhala ? 'font-sinhala' : 'font-heading'}`}
                       >
                         {isPhoto ? (
                           <Camera className="w-3 h-3 text-xmas-gold-light" />
                         ) : (
-                          <Palette className="w-3 h-3 text-xmas-gold-light" />
+                          <Palette className="w-3 h-3 text-yellow-sunshine" />
                         )}
                         <span>{item.tag[language]}</span>
                       </span>
                     </div>
 
                     {/* Top Right Zoom Cue */}
-                    <div className="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/90 text-xmas-forest flex items-center justify-center shadow-sm opacity-85 group-hover:opacity-100 group-hover:bg-xmas-forest group-hover:text-white transition-all">
+                    <div className="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-surface/95 text-fg flex items-center justify-center shadow-sm border border-line/60 opacity-90 group-hover:opacity-100 group-hover:bg-brand-cta group-hover:text-white transition-all">
                       <ZoomIn className="w-4 h-4" />
                     </div>
                   </div>
 
                   {/* Card Body */}
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-white">
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-surface transition-colors">
                     <div>
                       <h3
-                        className={`font-bold text-lg sm:text-xl text-xmas-forest group-hover:text-xmas-burgundy transition-colors ${
+                        className={`font-bold text-lg sm:text-xl text-fg group-hover:text-brand-cta transition-colors ${
                           isSinhala ? 'font-sinhala' : 'font-heading'
                         }`}
                       >
                         {item.title[language]}
                       </h3>
                       <p
-                        className={`mt-2 text-xs sm:text-sm text-charcoal-light leading-relaxed ${
+                        className={`mt-2 text-xs sm:text-sm text-fg-secondary leading-relaxed ${
                           isSinhala ? 'font-sinhala' : 'font-body'
                         }`}
                       >
@@ -257,9 +301,9 @@ export const ChristmasWonderlandSection: React.FC = () => {
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-charcoal/5 flex items-center justify-between text-[11px] font-semibold text-charcoal-muted">
+                    <div className="mt-4 pt-3 border-t border-line flex items-center justify-between text-[11px] font-semibold text-fg-muted">
                       <span>{item.authenticityNote[language]}</span>
-                      <span className="text-xmas-burgundy font-bold inline-flex items-center gap-1">
+                      <span className="text-brand-accent-text font-bold inline-flex items-center gap-1">
                         <span>{sectionCopy.viewItem}</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                       </span>
@@ -270,29 +314,29 @@ export const ChristmasWonderlandSection: React.FC = () => {
             })}
           </div>
 
-          {/* 4. Honest Gallery Note + Seamless 2027 Admissions Harmony Callout */}
+          {/* 4. Honest Note + Seamless Admissions Bridge Card */}
           <div className="mt-10 sm:mt-12 space-y-6">
-            <p className="text-center text-xs sm:text-sm text-charcoal-muted font-body max-w-2xl mx-auto">
-              <Sparkles className="w-3.5 h-3.5 inline text-xmas-gold-deep mr-1.5 -mt-0.5" />
+            <p className="text-center text-xs sm:text-sm text-fg-muted font-body max-w-2xl mx-auto">
+              <Sparkles className="w-3.5 h-3.5 inline text-brand-accent-text mr-1.5 -mt-0.5" />
               {sectionCopy.galleryNote}
             </p>
 
-            {isFeatureEnabled('admissionsHarmony') && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-xmas-gold/40 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            {activeCampaign.visibility.admissionsHarmony && (
+              <div className="bg-surface rounded-3xl p-6 sm:p-8 border-2 border-brand-accent/45 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-colors">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-xmas-forest text-xmas-gold-light flex items-center justify-center shrink-0 shadow-sm">
-                    <CalendarCheck className="w-6 h-6" />
+                  <div className="w-12 h-12 rounded-2xl bg-brand-cta text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <CalendarCheck className="w-6 h-6 text-yellow-sunshine" />
                   </div>
                   <div>
                     <h3
-                      className={`text-lg sm:text-xl font-extrabold text-xmas-forest ${
+                      className={`text-lg sm:text-xl font-extrabold text-fg ${
                         isSinhala ? 'font-sinhala' : 'font-heading'
                       }`}
                     >
                       {sectionCopy.admissionsBridgeTitle}
                     </h3>
                     <p
-                      className={`mt-1 text-xs sm:text-sm text-charcoal-light max-w-2xl leading-relaxed ${
+                      className={`mt-1 text-xs sm:text-sm text-fg-secondary max-w-2xl leading-relaxed ${
                         isSinhala ? 'font-sinhala' : 'font-body'
                       }`}
                     >
@@ -303,7 +347,7 @@ export const ChristmasWonderlandSection: React.FC = () => {
 
                 <Link
                   href="/admissions"
-                  className={`shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-xmas-burgundy hover:bg-xmas-burgundy-deep text-white font-bold text-xs sm:text-sm shadow-md transition-all transform hover:-translate-y-0.5 active:translate-y-0 min-h-[44px] ${
+                  className={`shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-cta hover:bg-brand-cta-hover text-white font-bold text-xs sm:text-sm shadow-md transition-all transform hover:-translate-y-0.5 active:translate-y-0 min-h-[44px] focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent ${
                     isSinhala ? 'font-sinhala' : 'font-heading'
                   }`}
                 >
@@ -316,14 +360,14 @@ export const ChristmasWonderlandSection: React.FC = () => {
         </div>
       </section>
 
-      {/* Accessible Christmas Showcase Lightbox */}
+      {/* Accessible Seasonal Lightbox Modal */}
       {activeItem && selectedIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-labelledby="xmas-lightbox-title"
-          aria-describedby="xmas-lightbox-desc"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-xmas-forest-deep/92 backdrop-blur-md p-3 sm:p-6"
+          aria-labelledby="seasonal-lightbox-title"
+          aria-describedby="seasonal-lightbox-desc"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6"
           onClick={handleClose}
         >
           {/* Top Controls */}
@@ -332,20 +376,19 @@ export const ChristmasWonderlandSection: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-xmas-gold/40 text-xs sm:text-sm font-heading font-semibold text-xmas-gold-light">
-              {selectedIndex + 1} / {christmasShowcaseItems.length}
+              {selectedIndex + 1} / {items.length}
             </span>
 
             <button
               type="button"
               onClick={handleClose}
               aria-label={sectionCopy.closeModal}
-              className="p-2.5 sm:p-3 rounded-full bg-white/10 hover:bg-xmas-burgundy text-white transition-all min-w-[44px] min-h-[44px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-xmas-gold"
+              className="p-2.5 sm:p-3 rounded-full bg-white/10 hover:bg-brand-cta text-white transition-all min-w-[44px] min-h-[44px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
             >
               <X className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
           </div>
 
-          {/* Prev / Next Navigation */}
           <button
             type="button"
             onClick={(e) => {
@@ -353,7 +396,7 @@ export const ChristmasWonderlandSection: React.FC = () => {
               handlePrev();
             }}
             aria-label={isSinhala ? 'පෙර දසුන' : 'Previous showcase item'}
-            className="absolute left-2 sm:left-6 z-20 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all min-w-[44px] min-h-[44px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-xmas-gold"
+            className="absolute left-2 sm:left-6 z-20 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all min-w-[44px] min-h-[44px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
           >
             <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7" />
           </button>
@@ -365,21 +408,20 @@ export const ChristmasWonderlandSection: React.FC = () => {
               handleNext();
             }}
             aria-label={isSinhala ? 'ඊළඟ දසුන' : 'Next showcase item'}
-            className="absolute right-2 sm:right-6 z-20 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all min-w-[44px] min-h-[44px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-xmas-gold"
+            className="absolute right-2 sm:right-6 z-20 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all min-w-[44px] min-h-[44px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
           >
             <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7" />
           </button>
 
-          {/* Modal Card */}
           <div
-            className="relative max-w-4xl w-full bg-xmas-forest border border-xmas-gold/35 rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col"
+            className="relative max-w-4xl w-full bg-surface border border-line rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <div
               className={`relative w-full h-[48vh] sm:h-[58vh] flex items-center justify-center ${
                 activeItem.mediaType === 'photo'
                   ? 'bg-black/40'
-                  : 'bg-gradient-to-br from-xmas-winter-soft via-cream to-xmas-winter p-8'
+                  : 'bg-gradient-to-br from-canvas-alt via-surface-elevated to-pastel-sky/40 p-8'
               }`}
             >
               {activeItem.mediaType === 'photo' && activeItem.imageSrc ? (
@@ -393,26 +435,28 @@ export const ChristmasWonderlandSection: React.FC = () => {
                 />
               ) : (
                 <div className="w-64 h-64 sm:w-80 sm:h-80">
-                  <IllustrationRenderer type={activeItem.illustrationType} />
+                  <SeasonalIllustrationArtwork
+                    type={activeItem.illustrationType as SeasonalIllustrationKey}
+                  />
                 </div>
               )}
             </div>
 
-            <div className="p-5 sm:p-7 bg-xmas-forest text-white text-center border-t border-white/10">
-              <span className="inline-block px-3 py-1 rounded-full bg-xmas-burgundy text-xmas-gold-light text-[11px] font-bold mb-2">
+            <div className="p-5 sm:p-7 bg-surface text-center border-t border-line">
+              <span className="inline-block px-3 py-1 rounded-full bg-brand-cta text-white text-[11px] font-bold mb-2">
                 {activeItem.authenticityNote[language]}
               </span>
               <h3
-                id="xmas-lightbox-title"
-                className={`text-xl sm:text-2xl font-bold text-xmas-gold-glow ${
+                id="seasonal-lightbox-title"
+                className={`text-xl sm:text-2xl font-bold text-fg ${
                   isSinhala ? 'font-sinhala' : 'font-heading'
                 }`}
               >
                 {activeItem.title[language]}
               </h3>
               <p
-                id="xmas-lightbox-desc"
-                className={`mt-2 text-sm sm:text-base text-white/85 max-w-2xl mx-auto leading-relaxed ${
+                id="seasonal-lightbox-desc"
+                className={`mt-2 text-sm sm:text-base text-fg-secondary max-w-2xl mx-auto leading-relaxed ${
                   isSinhala ? 'font-sinhala' : 'font-body'
                 }`}
               >
