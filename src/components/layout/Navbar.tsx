@@ -103,10 +103,10 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Desktop Actions: Language + Light/Dark/System Theme + Call + Enquire */}
+          {/* Desktop Actions: Language + 1-Touch Animated Theme Toggle + Call + Enquire */}
           <div className="hidden md:flex items-center gap-2 shrink-0">
             <LanguageSwitcher />
-            <ThemeSwitcher variant="dropdown" isHeroTransparent={isHeroTransparent} />
+            <ThemeSwitcher variant="toggle" isHeroTransparent={isHeroTransparent} />
 
             <a
               href={`tel:${schoolInfo.contact.phone}`}
@@ -140,7 +140,7 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center gap-1.5 lg:hidden shrink-0">
             <LanguageSwitcher />
             <ThemeSwitcher
-              variant="dropdown"
+              variant="toggle"
               isHeroTransparent={isHeroTransparent}
               className="md:hidden"
             />
