@@ -47,6 +47,32 @@ const config: Config = {
           muted: "#7E7B8A",
           border: "#E7E4EB",
         },
+        xmas: {
+          forest: {
+            deep: "#0B2921",
+            DEFAULT: "#123D32",
+            light: "#1A4F41",
+          },
+          green: {
+            DEFAULT: "#176B48",
+            light: "#228B5E",
+          },
+          burgundy: {
+            deep: "#6E1B2C",
+            DEFAULT: "#8E263B",
+            soft: "#F8E8EC",
+          },
+          gold: {
+            deep: "#946D1B",
+            DEFAULT: "#D6AD57",
+            light: "#EBD08B",
+            glow: "#FFE69C",
+          },
+          winter: {
+            DEFAULT: "#DCEFFA",
+            soft: "#EEF7FD",
+          },
+        },
       },
       fontFamily: {
         heading: ["var(--font-outfit)", "var(--font-noto-sinhala)", "sans-serif"],

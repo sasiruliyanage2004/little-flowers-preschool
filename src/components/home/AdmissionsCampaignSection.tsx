@@ -22,12 +22,15 @@ import { useLanguage } from '@/context/LanguageContext';
 import { admissions2027Campaign, schoolInfo } from '@/data/siteContent';
 import { FlowerIcon, DaisyIcon } from '@/components/ui/FlowerDeco';
 import { PosterModal } from '@/components/ui/PosterModal';
+import { isFeatureEnabled } from '@/config/seasonalTheme';
+import { GoldStarSvg } from '@/components/christmas/ChristmasIllustrations';
 
 export const AdmissionsCampaignSection: React.FC = () => {
   const { t, isSinhala, language } = useLanguage();
   const c = t.admissionsCampaign;
   const prefersReducedMotion = useReducedMotion();
   const [isPosterModalOpen, setIsPosterModalOpen] = useState(false);
+  const isSeasonalHarmony = isFeatureEnabled('admissionsHarmony');
 
   const whatsappHref = admissions2027Campaign.getWhatsappUrl(language);
 
@@ -35,7 +38,9 @@ export const AdmissionsCampaignSection: React.FC = () => {
     <>
       <section
         id="admissions-2027"
-        className="py-16 sm:py-24 bg-gradient-to-b from-cream via-cream-50 to-white relative overflow-hidden border-b border-charcoal/5"
+        className={`py-16 sm:py-24 bg-gradient-to-b from-cream via-cream-50 to-white relative overflow-hidden border-b ${
+          isSeasonalHarmony ? 'border-xmas-gold/25' : 'border-charcoal/5'
+        }`}
         aria-labelledby="admissions-2027-heading"
       >
         {/* Soft pastel ambient background blobs */}
@@ -67,9 +72,17 @@ export const AdmissionsCampaignSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-coral/10 border border-coral/25 shadow-sm text-xs sm:text-sm font-heading font-extrabold text-coral uppercase tracking-wider mb-4"
+              className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full shadow-sm text-xs sm:text-sm font-heading font-extrabold uppercase tracking-wider mb-4 ${
+                isSeasonalHarmony
+                  ? 'bg-xmas-burgundy/10 border border-xmas-gold/50 text-xmas-burgundy'
+                  : 'bg-coral/10 border border-coral/25 text-coral'
+              }`}
             >
-              <FlowerIcon size={16} color="#F28B78" />
+              {isSeasonalHarmony ? (
+                <GoldStarSvg size={15} color="#D6AD57" />
+              ) : (
+                <FlowerIcon size={16} color="#F28B78" />
+              )}
               <span>{c.badge}</span>
             </motion.div>
 
@@ -101,7 +114,11 @@ export const AdmissionsCampaignSection: React.FC = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.25 }}
-            className="mb-12 bg-gradient-to-r from-coral/15 via-yellow-sunshine/20 to-mint-soft/30 rounded-3xl p-6 sm:p-8 border-2 border-coral/30 shadow-md relative overflow-hidden"
+            className={`mb-12 rounded-3xl p-6 sm:p-8 border-2 shadow-md relative overflow-hidden ${
+              isSeasonalHarmony
+                ? 'bg-gradient-to-r from-xmas-burgundy/10 via-xmas-gold/15 to-xmas-winter/45 border-xmas-gold/50'
+                : 'bg-gradient-to-r from-coral/15 via-yellow-sunshine/20 to-mint-soft/30 border-coral/30'
+            }`}
           >
             <div className="absolute -right-6 -bottom-6 w-36 h-36 bg-coral/10 rounded-full blur-xl pointer-events-none" />
 

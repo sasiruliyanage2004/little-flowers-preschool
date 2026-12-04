@@ -4,6 +4,7 @@ import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { SnowfallEffect } from '@/components/christmas/SnowfallEffect';
 import { schoolInfo } from '@/data/siteContent';
 
 const outfit = Outfit({
@@ -143,6 +144,7 @@ export default function RootLayout({
       </head>
       <body className="font-body text-charcoal bg-cream min-h-screen flex flex-col antialiased">
         <LanguageProvider>
+          <SnowfallEffect />
           <Navbar />
           <main className="flex-grow">{children}</main>
           <Footer />
