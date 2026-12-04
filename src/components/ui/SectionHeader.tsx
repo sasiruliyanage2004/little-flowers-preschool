@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { FlowerIcon } from './FlowerDeco';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface SectionHeaderProps {
   badge?: string;
@@ -20,6 +21,8 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   badgeColor = 'coral',
   className = '',
 }) => {
+  const { isSinhala } = useLanguage();
+
   const badgeColors = {
     coral: 'bg-pastel-pink/80 text-fg border-brand-cta/30',
     yellow: 'bg-pastel-yellow/80 text-fg border-brand-accent/40',
@@ -38,17 +41,31 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
     <div className={`flex flex-col max-w-3xl mb-12 md:mb-16 ${alignStyles[align]} ${className}`}>
       {badge && (
         <div
-          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold uppercase tracking-wider border mb-4 backdrop-blur-sm ${badgeColors[badgeColor]}`}
+          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs md:text-sm border mb-4 backdrop-blur-sm ${
+            isSinhala
+              ? 'font-sinhala font-bold tracking-normal'
+              : 'font-heading font-bold uppercase tracking-wider'
+          } ${badgeColors[badgeColor]}`}
         >
           <FlowerIcon size={16} color="currentColor" />
           <span>{badge}</span>
         </div>
       )}
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-fg leading-tight tracking-tight">
+      <h2
+        className={`text-2xl sm:text-3xl lg:text-[2.65rem] text-fg ${
+          isSinhala
+            ? 'font-sinhala font-bold leading-[1.48] tracking-normal'
+            : 'font-heading font-bold lg:text-5xl leading-tight tracking-tight'
+        }`}
+      >
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-base sm:text-lg lg:text-xl text-fg-secondary font-body leading-relaxed max-w-2xl">
+        <p
+          className={`mt-4 text-base sm:text-lg lg:text-xl text-fg-secondary max-w-2xl ${
+            isSinhala ? 'font-sinhala leading-[1.75]' : 'font-body leading-relaxed'
+          }`}
+        >
           {subtitle}
         </p>
       )}

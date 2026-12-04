@@ -40,7 +40,13 @@ export function GalleryView() {
             <span>{g.badge}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-fg tracking-tight max-w-4xl mx-auto leading-tight">
+          <h1
+            className={`text-3xl sm:text-5xl lg:text-6xl text-fg max-w-4xl mx-auto ${
+              isSinhala
+                ? 'font-sinhala font-bold leading-[1.45] tracking-normal'
+                : 'font-heading font-extrabold leading-tight tracking-tight'
+            }`}
+          >
             {g.heroTitle}
           </h1>
 

@@ -246,10 +246,10 @@ export const HeroSection: React.FC = () => {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.18 }}
-            className={`font-extrabold text-white drop-shadow-lg ${
+            className={`text-white drop-shadow-lg ${
               isSinhala
-                ? 'font-sinhala text-3xl sm:text-4xl md:text-5xl lg:text-[3.1rem] xl:text-[3.45rem] leading-[1.2] tracking-normal max-w-2xl'
-                : 'font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-[3.9rem] tracking-tight leading-[1.12]'
+                ? 'font-sinhala font-bold text-3xl sm:text-4xl md:text-[2.5rem] lg:text-[2.85rem] xl:text-[3.15rem] leading-[1.48] tracking-normal max-w-2xl'
+                : 'font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl xl:text-[3.9rem] tracking-tight leading-[1.12]'
             }`}
           >
             <span>{heroCopy.headlinePart1[language]} </span>
@@ -300,7 +300,7 @@ export const HeroSection: React.FC = () => {
                 : 'text-[#F7B2A4]'
             } ${
               isSinhala
-                ? 'mt-2.5 sm:mt-3 text-base sm:text-lg lg:text-xl xl:text-2xl font-sinhala leading-snug'
+                ? 'mt-3 sm:mt-4 text-base sm:text-lg lg:text-xl font-sinhala leading-[1.55] tracking-normal'
                 : 'mt-3.5 sm:mt-4 text-lg sm:text-xl lg:text-2xl font-heading leading-snug'
             }`}
           >
@@ -312,10 +312,10 @@ export const HeroSection: React.FC = () => {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.42 }}
-            className={`text-white/90 leading-relaxed drop-shadow ${
+            className={`text-white/90 drop-shadow ${
               isSinhala
-                ? 'mt-2 sm:mt-2.5 text-xs sm:text-sm lg:text-base font-sinhala max-w-xl text-white/85'
-                : 'mt-3 sm:mt-3.5 text-sm sm:text-base lg:text-lg font-body max-w-xl'
+                ? 'mt-2.5 sm:mt-3 text-xs sm:text-sm lg:text-base font-sinhala leading-[1.75] tracking-normal max-w-xl text-white/85'
+                : 'mt-3 sm:mt-3.5 text-sm sm:text-base lg:text-lg font-body leading-relaxed max-w-xl'
             }`}
           >
             {heroCopy.warmNote[language]}

@@ -59,7 +59,11 @@ export const ParentCtaSection: React.FC = () => {
       )}
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface/90 shadow-sm text-xs sm:text-sm font-heading font-bold uppercase tracking-wider mb-6 border border-line text-brand-accent-text">
+        <div
+          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface/90 shadow-sm text-xs sm:text-sm font-bold mb-6 border border-line text-brand-accent-text ${
+            isSinhala ? 'font-sinhala tracking-normal' : 'font-heading uppercase tracking-wider'
+          }`}
+        >
           {isChristmas ? (
             <GoldStarSvg size={15} />
           ) : isNewYear ? (
@@ -71,8 +75,10 @@ export const ParentCtaSection: React.FC = () => {
         </div>
 
         <h2
-          className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-fg ${
-            isSinhala ? 'font-sinhala' : 'font-heading'
+          className={`text-2xl sm:text-4xl lg:text-5xl text-fg ${
+            isSinhala
+              ? 'font-sinhala font-bold leading-[1.48] tracking-normal'
+              : 'font-heading font-extrabold leading-tight tracking-tight'
           }`}
         >
           {t.parentCta.headline}

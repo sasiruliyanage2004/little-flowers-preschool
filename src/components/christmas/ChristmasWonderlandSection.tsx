@@ -185,16 +185,18 @@ export const ChristmasWonderlandSection: React.FC = () => {
 
             <h2
               id={headingId}
-              className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold text-fg tracking-tight leading-tight ${
-                isSinhala ? 'font-sinhala leading-[1.25]' : 'font-heading'
+              className={`text-2xl sm:text-4xl lg:text-5xl text-fg ${
+                isSinhala
+                  ? 'font-sinhala font-bold leading-[1.48] tracking-normal'
+                  : 'font-heading font-extrabold leading-tight tracking-tight'
               }`}
             >
               {sectionCopy.headline}
             </h2>
 
             <p
-              className={`mt-4 text-base sm:text-lg text-fg-secondary leading-relaxed max-w-2xl mx-auto ${
-                isSinhala ? 'font-sinhala' : 'font-body'
+              className={`mt-4 text-base sm:text-lg text-fg-secondary max-w-2xl mx-auto ${
+                isSinhala ? 'font-sinhala leading-[1.75]' : 'font-body leading-relaxed'
               }`}
             >
               {sectionCopy.subhead}
@@ -287,14 +289,14 @@ export const ChristmasWonderlandSection: React.FC = () => {
                     <div>
                       <h3
                         className={`font-bold text-lg sm:text-xl text-fg group-hover:text-brand-cta transition-colors ${
-                          isSinhala ? 'font-sinhala' : 'font-heading'
+                          isSinhala ? 'font-sinhala leading-[1.45]' : 'font-heading leading-snug'
                         }`}
                       >
                         {item.title[language]}
                       </h3>
                       <p
-                        className={`mt-2 text-xs sm:text-sm text-fg-secondary leading-relaxed ${
-                          isSinhala ? 'font-sinhala' : 'font-body'
+                        className={`mt-2 text-xs sm:text-sm text-fg-secondary ${
+                          isSinhala ? 'font-sinhala leading-[1.7]' : 'font-body leading-relaxed'
                         }`}
                       >
                         {item.description[language]}

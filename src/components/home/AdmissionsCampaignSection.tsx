@@ -62,7 +62,9 @@ export const AdmissionsCampaignSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-elevated border border-brand-accent/45 shadow-sm text-xs sm:text-sm font-heading font-extrabold text-brand-accent-text uppercase tracking-wider mb-4"
+              className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-elevated border border-brand-accent/45 shadow-sm text-xs sm:text-sm font-extrabold text-brand-accent-text mb-4 ${
+                isSinhala ? 'font-sinhala tracking-normal' : 'font-heading uppercase tracking-wider'
+              }`}
             >
               {isChristmas ? (
                 <GoldStarSvg size={15} />
@@ -80,8 +82,10 @@ export const AdmissionsCampaignSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold text-fg tracking-tight leading-tight ${
-                isSinhala ? 'font-sinhala' : 'font-heading'
+              className={`text-2xl sm:text-4xl lg:text-5xl text-fg ${
+                isSinhala
+                  ? 'font-sinhala font-bold leading-[1.48] tracking-normal'
+                  : 'font-heading font-extrabold leading-tight tracking-tight'
               }`}
             >
               {c.headline}
@@ -118,7 +122,13 @@ export const AdmissionsCampaignSection: React.FC = () => {
                     <Sparkles className="w-3.5 h-3.5 text-brand-cta" />
                     <span>{c.specialOfferBadge}</span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-fg">
+                  <h3
+                    className={`text-xl sm:text-2xl text-fg ${
+                      isSinhala
+                        ? 'font-sinhala font-bold leading-[1.45]'
+                        : 'font-heading font-extrabold leading-snug'
+                    }`}
+                  >
                     {c.specialOfferHighlight}
                   </h3>
                   <p className="mt-1 text-sm sm:text-base text-fg-secondary font-body leading-relaxed">
