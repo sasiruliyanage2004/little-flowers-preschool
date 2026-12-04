@@ -41,10 +41,10 @@ export function GalleryView() {
           </div>
 
           <h1
-            className={`text-3xl sm:text-5xl lg:text-6xl text-fg max-w-4xl mx-auto ${
+            className={`text-3xl sm:text-4xl lg:text-5xl text-fg max-w-4xl mx-auto ${
               isSinhala
-                ? 'font-sinhala font-bold leading-[1.45] tracking-normal'
-                : 'font-heading font-extrabold leading-tight tracking-tight'
+                ? 'font-sinhala font-bold leading-sinhala'
+                : 'font-heading font-extrabold sm:text-5xl lg:text-6xl leading-tight tracking-tight'
             }`}
           >
             {g.heroTitle}

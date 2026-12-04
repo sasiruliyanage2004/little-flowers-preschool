@@ -54,7 +54,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       <h2
         className={`text-2xl sm:text-3xl lg:text-[2.65rem] text-fg ${
           isSinhala
-            ? 'font-sinhala font-bold leading-[1.48] tracking-normal'
+            ? 'font-sinhala font-bold leading-sinhala'
             : 'font-heading font-bold lg:text-5xl leading-tight tracking-tight'
         }`}
       >

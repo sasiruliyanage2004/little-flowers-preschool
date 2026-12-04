@@ -185,10 +185,10 @@ export const ChristmasWonderlandSection: React.FC = () => {
 
             <h2
               id={headingId}
-              className={`text-2xl sm:text-4xl lg:text-5xl text-fg ${
+              className={`text-2xl sm:text-3xl lg:text-[2.65rem] text-fg ${
                 isSinhala
-                  ? 'font-sinhala font-bold leading-[1.48] tracking-normal'
-                  : 'font-heading font-extrabold leading-tight tracking-tight'
+                  ? 'font-sinhala font-bold leading-sinhala'
+                  : 'font-heading font-extrabold sm:text-4xl lg:text-5xl leading-tight tracking-tight'
               }`}
             >
               {sectionCopy.headline}
@@ -289,7 +289,7 @@ export const ChristmasWonderlandSection: React.FC = () => {
                     <div>
                       <h3
                         className={`font-bold text-lg sm:text-xl text-fg group-hover:text-brand-cta transition-colors ${
-                          isSinhala ? 'font-sinhala leading-[1.45]' : 'font-heading leading-snug'
+                          isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading leading-snug'
                         }`}
                       >
                         {item.title[language]}
@@ -331,8 +331,8 @@ export const ChristmasWonderlandSection: React.FC = () => {
                   </div>
                   <div>
                     <h3
-                      className={`text-lg sm:text-xl font-extrabold text-fg ${
-                        isSinhala ? 'font-sinhala' : 'font-heading'
+                      className={`text-lg sm:text-xl text-fg ${
+                        isSinhala ? 'font-sinhala font-bold leading-sinhala' : 'font-heading font-extrabold'
                       }`}
                     >
                       {sectionCopy.admissionsBridgeTitle}

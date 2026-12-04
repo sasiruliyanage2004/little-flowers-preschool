@@ -202,7 +202,7 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* 4. Left-Aligned Editorial Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full pt-20 sm:pt-24 pb-20 sm:pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full pt-20 sm:pt-24 pb-24 sm:pb-28">
         <div className="max-w-2xl lg:max-w-3xl flex flex-col items-start text-left">
           {/* Badge: Authentic School Emblem + Active Season Badge */}
           <motion.div
@@ -248,7 +248,7 @@ export const HeroSection: React.FC = () => {
             transition={{ duration: 0.65, delay: 0.18 }}
             className={`text-white drop-shadow-lg ${
               isSinhala
-                ? 'font-sinhala font-bold text-3xl sm:text-4xl md:text-[2.5rem] lg:text-[2.85rem] xl:text-[3.15rem] leading-[1.48] tracking-normal max-w-2xl'
+                ? 'font-sinhala font-bold leading-sinhala text-[1.8rem] sm:text-[2.2rem] md:text-[2.45rem] lg:text-[2.65rem] xl:text-[2.95rem] max-w-2xl'
                 : 'font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl xl:text-[3.9rem] tracking-tight leading-[1.12]'
             }`}
           >
@@ -300,7 +300,7 @@ export const HeroSection: React.FC = () => {
                 : 'text-[#F7B2A4]'
             } ${
               isSinhala
-                ? 'mt-3 sm:mt-4 text-base sm:text-lg lg:text-xl font-sinhala leading-[1.55] tracking-normal'
+                ? 'mt-2.5 sm:mt-3 text-base sm:text-lg lg:text-xl font-sinhala leading-sinhala'
                 : 'mt-3.5 sm:mt-4 text-lg sm:text-xl lg:text-2xl font-heading leading-snug'
             }`}
           >
@@ -314,7 +314,7 @@ export const HeroSection: React.FC = () => {
             transition={{ duration: 0.65, delay: 0.42 }}
             className={`text-white/90 drop-shadow ${
               isSinhala
-                ? 'mt-2.5 sm:mt-3 text-xs sm:text-sm lg:text-base font-sinhala leading-[1.75] tracking-normal max-w-xl text-white/85'
+                ? 'mt-2 sm:mt-2.5 text-xs sm:text-sm lg:text-[15px] font-sinhala leading-[1.75] tracking-normal max-w-xl text-white/85'
                 : 'mt-3 sm:mt-3.5 text-sm sm:text-base lg:text-lg font-body leading-relaxed max-w-xl'
             }`}
           >

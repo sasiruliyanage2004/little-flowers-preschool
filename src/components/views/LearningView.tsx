@@ -63,10 +63,10 @@ export function LearningView() {
           </div>
 
           <h1
-            className={`text-3xl sm:text-5xl lg:text-6xl text-fg max-w-4xl mx-auto ${
+            className={`text-3xl sm:text-4xl lg:text-5xl text-fg max-w-4xl mx-auto ${
               isSinhala
-                ? 'font-sinhala font-bold leading-[1.45] tracking-normal'
-                : 'font-heading font-extrabold leading-tight tracking-tight'
+                ? 'font-sinhala font-bold leading-sinhala'
+                : 'font-heading font-extrabold sm:text-5xl lg:text-6xl leading-tight tracking-tight'
             }`}
           >
             {l.heroTitle}
@@ -209,7 +209,11 @@ export function LearningView() {
               <span>{l.talentsBadge}</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-fg mb-6">
+            <h2
+              className={`text-2xl sm:text-3xl lg:text-5xl text-fg mb-6 ${
+                isSinhala ? 'font-sinhala font-bold leading-sinhala' : 'font-heading font-bold leading-tight tracking-tight'
+              }`}
+            >
               {l.talentsTitle}
             </h2>
 

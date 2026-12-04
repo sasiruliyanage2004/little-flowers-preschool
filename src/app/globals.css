@@ -165,13 +165,23 @@
   letter-spacing: 0;
 }
 
-/* Prevent Sinhala diacritics (ispilla, papilla, kombuwa, al-lakuna) from colliding across lines */
+/* Prevent Sinhala diacritics (ispilla, papilla, kombuwa, al-lakuna) from colliding across lines site-wide */
 html[lang='si'] h1,
 html[lang='si'] h2,
 html[lang='si'] h3,
-html[lang='si'] h4,
+html[lang='si'] h4 {
+  line-height: 1.52 !important;
+  letter-spacing: 0 !important;
+}
+
 .font-sinhala {
   letter-spacing: 0;
+}
+
+/* Explicit utility override for Sinhala headings regardless of SSR lang state or Tailwind breakpoints */
+.leading-sinhala {
+  line-height: 1.52 !important;
+  letter-spacing: 0 !important;
 }
 
 /* =========================================================

@@ -82,10 +82,10 @@ export const AdmissionsCampaignSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className={`text-2xl sm:text-4xl lg:text-5xl text-fg ${
+              className={`text-2xl sm:text-3xl lg:text-[2.65rem] text-fg ${
                 isSinhala
-                  ? 'font-sinhala font-bold leading-[1.48] tracking-normal'
-                  : 'font-heading font-extrabold leading-tight tracking-tight'
+                  ? 'font-sinhala font-bold leading-sinhala'
+                  : 'font-heading font-extrabold sm:text-4xl lg:text-5xl leading-tight tracking-tight'
               }`}
             >
               {c.headline}
@@ -125,7 +125,7 @@ export const AdmissionsCampaignSection: React.FC = () => {
                   <h3
                     className={`text-xl sm:text-2xl text-fg ${
                       isSinhala
-                        ? 'font-sinhala font-bold leading-[1.45]'
+                        ? 'font-sinhala font-bold leading-sinhala'
                         : 'font-heading font-extrabold leading-snug'
                     }`}
                   >
@@ -221,7 +221,11 @@ export const AdmissionsCampaignSection: React.FC = () => {
               className="lg:col-span-7 flex flex-col justify-between"
             >
               <div>
-                <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-fg mb-2">
+                <h3
+                  className={`text-2xl sm:text-3xl text-fg mb-2 ${
+                    isSinhala ? 'font-sinhala font-bold leading-sinhala' : 'font-heading font-extrabold'
+                  }`}
+                >
                   {c.verifiedDetailsTitle}
                 </h3>
                 <p className="text-sm sm:text-base text-fg-secondary font-body mb-6">

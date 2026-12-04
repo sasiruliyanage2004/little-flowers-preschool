@@ -99,7 +99,7 @@ export const Footer: React.FC = () => {
                 <p
                   className={`text-base sm:text-xl text-[#FFE69C] ${
                     isSinhala
-                      ? 'font-sinhala font-bold leading-[1.55] tracking-normal'
+                      ? 'font-sinhala font-bold leading-sinhala'
                       : 'font-heading font-extrabold leading-snug'
                   }`}
                 >

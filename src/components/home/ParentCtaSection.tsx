@@ -75,10 +75,10 @@ export const ParentCtaSection: React.FC = () => {
         </div>
 
         <h2
-          className={`text-2xl sm:text-4xl lg:text-5xl text-fg ${
+          className={`text-2xl sm:text-3xl lg:text-[2.65rem] text-fg ${
             isSinhala
-              ? 'font-sinhala font-bold leading-[1.48] tracking-normal'
-              : 'font-heading font-extrabold leading-tight tracking-tight'
+              ? 'font-sinhala font-bold leading-sinhala'
+              : 'font-heading font-extrabold sm:text-4xl lg:text-5xl leading-tight tracking-tight'
           }`}
         >
           {t.parentCta.headline}
