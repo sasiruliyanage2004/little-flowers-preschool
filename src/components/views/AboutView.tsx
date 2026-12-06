@@ -10,7 +10,6 @@ import {
   Users,
   Compass,
   Smile,
-  GraduationCap,
   Calendar,
   ArrowRight,
 } from 'lucide-react';
@@ -142,27 +141,71 @@ export function AboutView() {
       {/* Leadership & Educator Note */}
       <section className="py-20 bg-canvas-alt relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto bg-surface rounded-4xl p-8 sm:p-12 border border-line shadow-xl relative">
-            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-pastel-pink border-2 border-brand-secondary/50 flex items-center justify-center text-fg shrink-0 shadow-sm">
-                <GraduationCap className="w-12 h-12" />
+          <div className="max-w-5xl mx-auto bg-surface rounded-4xl p-6 sm:p-10 lg:p-12 border border-line shadow-xl relative">
+            <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-8 lg:gap-12">
+              <div className="md:col-span-5 flex justify-center">
+                <div className="w-full max-w-[260px] sm:max-w-[290px] md:max-w-[330px] rounded-3xl bg-[#FFF9F1] p-2.5 sm:p-3 border border-[#D6A84B]/55 ring-1 ring-[#D6A84B]/20 shadow-[0_18px_40px_-14px_rgba(48,47,52,0.16)]">
+                  <div className="relative w-full aspect-[784/1024] overflow-hidden rounded-2xl bg-[#FFF9F1]">
+                    <Image
+                      src="/images/principal-indrani-wettasinghe.jpg"
+                      alt={
+                        isSinhala
+                          ? `${schoolInfo.principal.name.si} - ${schoolInfo.principal.role.si}`
+                          : `${schoolInfo.principal.name.en} - ${schoolInfo.principal.role.en}`
+                      }
+                      width={784}
+                      height={1024}
+                      sizes="(max-width: 767px) 280px, (max-width: 1023px) 260px, 340px"
+                      priority
+                      unoptimized
+                      className="w-full h-full object-contain object-top select-none"
+                    />
+                  </div>
+                </div>
               </div>
 
-              <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-elevated border border-line text-brand-accent-text text-xs font-heading font-bold uppercase tracking-wider mb-2">
+              <div className="md:col-span-7 text-center md:text-left">
+                <div
+                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-elevated border border-line text-brand-accent-text text-xs font-bold mb-3 ${
+                    isSinhala
+                      ? 'font-sinhala tracking-normal'
+                      : 'font-heading uppercase tracking-wider'
+                  }`}
+                >
                   <span>{a.leadershipBadge}</span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-heading font-bold text-fg mb-2">
+                <h3
+                  className={`text-2xl sm:text-3xl font-bold text-fg mb-2 ${
+                    isSinhala
+                      ? 'font-sinhala leading-sinhala tracking-normal'
+                      : 'font-heading leading-tight'
+                  }`}
+                >
                   {isSinhala ? schoolInfo.principal.name.si : schoolInfo.principal.name.en}
                 </h3>
 
-                <p className="text-xs sm:text-sm font-semibold text-brand-accent-text mb-4">
+                <p
+                  className={`text-xs sm:text-sm font-semibold text-brand-accent-text mb-4 ${
+                    isSinhala ? 'font-sinhala leading-sinhala' : ''
+                  }`}
+                >
                   {isSinhala ? schoolInfo.principal.role.si : schoolInfo.principal.role.en} •{' '}
-                  {isSinhala ? schoolInfo.principal.qualifications.si : schoolInfo.principal.qualifications.en}
+                  {isSinhala
+                    ? schoolInfo.principal.qualifications.si
+                    : schoolInfo.principal.qualifications.en}
                 </p>
 
-                <p className="text-fg-secondary font-body text-base leading-relaxed">
+                <div
+                  aria-hidden="true"
+                  className="w-16 h-0.5 rounded-full bg-gradient-to-r from-[#D6A84B]/80 via-[#D6A84B]/35 to-transparent mx-auto md:mx-0 mb-5"
+                />
+
+                <p
+                  className={`text-fg-secondary font-body text-base leading-relaxed ${
+                    isSinhala ? 'font-sinhala leading-sinhala' : ''
+                  }`}
+                >
                   {a.leadershipDesc}
                 </p>
               </div>
