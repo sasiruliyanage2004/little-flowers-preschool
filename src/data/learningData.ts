@@ -132,16 +132,16 @@ export const developmentAreas: DevelopmentArea[] = [
   {
     id: 'physical',
     title: {
-      en: 'Physical & Motor Skill Mastery',
-      si: 'කායික වර්ධනය හා මෝටර් කුසලතා',
+      en: 'Physical Growth & Active Play',
+      si: 'කායික වර්ධනය හා ක්‍රියාශීලී බව',
     },
     subtitle: {
-      en: 'Gross motor agility, fine motor dexterity & outdoor fun',
+      en: 'Physical balance, coordination & outdoor play',
       si: 'ශාරීරික සමබරතාවය, අත් ඇඟිලි හුරුව සහ එළිමහන් සෙල්ලම්',
     },
     description: {
-      en: 'Balancing active outdoor play in our garden swings and paved courtyard with fine-motor finger exercises like scissor cutting, clay molding, and beading.',
-      si: 'පෙරපාසල් මිදුලේ සෙල්ලම් හා පැද්දුම් ක්‍රීඩා මෙන්ම මැටි අනීම, කතුරු භාවිතය, ඇට ඇමිණීම වැනි සියුම් මෝටර් කුසලතා ඔස්සේ ශක්තිමත් නිරෝගී සිරුරක්.',
+      en: 'Promoting a strong, healthy body through active outdoor play on our garden swings and courtyard alongside clay molding and hands-on craft activities.',
+      si: 'පෙරපාසල් මිදුලේ සෙල්ලම් හා පැද්දුම් ක්‍රීඩා මෙන්ම මැටි අනීම, අත්කම් නිර්මාණ වැනි ප්‍රායෝගික ක්‍රියාකාරකම් ඔස්සේ ශක්තිමත් නිරෝගී සිරුරක්.',
     },
     iconName: 'Sparkles',
     accentColor: '#D9ECFA',
@@ -338,7 +338,7 @@ export const dailyRoutine = [
   {
     time: '10:30 AM – 11:15 AM',
     title: {
-      en: 'Garden Playground & Gross Motor Adventures',
+      en: 'Garden Playground & Outdoor Adventures',
       si: 'එළිමහන් ක්‍රීඩාංගනය සහ මිදුලේ කෙළිසෙල්ලම්',
     },
     description: {
