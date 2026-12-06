@@ -144,21 +144,21 @@ export function AboutView() {
           <div className="max-w-5xl mx-auto bg-surface rounded-4xl p-6 sm:p-10 lg:p-12 border border-line shadow-xl relative">
             <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-8 lg:gap-12">
               <div className="md:col-span-5 flex justify-center">
-                <div className="w-full max-w-[260px] sm:max-w-[290px] md:max-w-[330px] rounded-3xl bg-[#FFF9F1] p-2.5 sm:p-3 border border-[#D6A84B]/55 ring-1 ring-[#D6A84B]/20 shadow-[0_18px_40px_-14px_rgba(48,47,52,0.16)]">
-                  <div className="relative w-full aspect-[784/1024] overflow-hidden rounded-2xl bg-[#FFF9F1]">
+                <div className="w-full max-w-[270px] sm:max-w-[300px] md:max-w-[340px] lg:max-w-[360px] rounded-3xl bg-[#FFF9F1] p-2.5 sm:p-3 border border-[#D6A84B]/55 ring-1 ring-[#D6A84B]/20 shadow-[0_18px_40px_-14px_rgba(48,47,52,0.16)]">
+                  <div className="relative w-full aspect-square overflow-hidden rounded-2xl bg-[#FFF9F1]">
                     <Image
-                      src="/images/principal-indrani-wettasinghe.jpg"
+                      src="/images/principal-indrani-wettasinghe-v2.jpg"
                       alt={
                         isSinhala
                           ? `${schoolInfo.principal.name.si} - ${schoolInfo.principal.role.si}`
                           : `${schoolInfo.principal.name.en} - ${schoolInfo.principal.role.en}`
                       }
-                      width={784}
+                      width={1024}
                       height={1024}
-                      sizes="(max-width: 767px) 280px, (max-width: 1023px) 260px, 340px"
+                      sizes="(max-width: 767px) 300px, (max-width: 1023px) 300px, 360px"
                       priority
                       unoptimized
-                      className="w-full h-full object-contain object-top select-none"
+                      className="w-full h-full object-contain object-center select-none"
                     />
                   </div>
                 </div>
