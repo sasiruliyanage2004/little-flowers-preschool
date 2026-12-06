@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { schoolInfo } from '@/data/siteContent';
+import { PrincipalLeadershipCard } from '@/components/views/PrincipalLeadershipCard';
 import { FlowerIcon } from '@/components/ui/FlowerDeco';
 
 export function AboutView() {
@@ -141,76 +141,7 @@ export function AboutView() {
       {/* Leadership & Educator Note */}
       <section className="py-20 bg-canvas-alt relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-5xl mx-auto bg-surface rounded-4xl p-6 sm:p-10 lg:p-12 border border-line shadow-xl relative">
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-8 lg:gap-12">
-              <div className="md:col-span-5 flex justify-center">
-                <div className="w-full max-w-[270px] sm:max-w-[300px] md:max-w-[340px] lg:max-w-[360px] rounded-3xl bg-[#FFF9F1] p-2.5 sm:p-3 border border-[#D6A84B]/55 ring-1 ring-[#D6A84B]/20 shadow-[0_18px_40px_-14px_rgba(48,47,52,0.16)]">
-                  <div className="relative w-full aspect-square overflow-hidden rounded-2xl bg-[#FFF9F1]">
-                    <Image
-                      src="/images/principal-indrani-wettasinghe-v2.jpg"
-                      alt={
-                        isSinhala
-                          ? `${schoolInfo.principal.name.si} - ${schoolInfo.principal.role.si}`
-                          : `${schoolInfo.principal.name.en} - ${schoolInfo.principal.role.en}`
-                      }
-                      width={1024}
-                      height={1024}
-                      sizes="(max-width: 767px) 300px, (max-width: 1023px) 300px, 360px"
-                      priority
-                      unoptimized
-                      className="w-full h-full object-contain object-center select-none"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="md:col-span-7 text-center md:text-left">
-                <div
-                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-elevated border border-line text-brand-accent-text text-xs font-bold mb-3 ${
-                    isSinhala
-                      ? 'font-sinhala tracking-normal'
-                      : 'font-heading uppercase tracking-wider'
-                  }`}
-                >
-                  <span>{a.leadershipBadge}</span>
-                </div>
-
-                <h3
-                  className={`text-2xl sm:text-3xl font-bold text-fg mb-2 ${
-                    isSinhala
-                      ? 'font-sinhala leading-sinhala tracking-normal'
-                      : 'font-heading leading-tight'
-                  }`}
-                >
-                  {isSinhala ? schoolInfo.principal.name.si : schoolInfo.principal.name.en}
-                </h3>
-
-                <p
-                  className={`text-xs sm:text-sm font-semibold text-brand-accent-text mb-4 ${
-                    isSinhala ? 'font-sinhala leading-sinhala' : ''
-                  }`}
-                >
-                  {isSinhala ? schoolInfo.principal.role.si : schoolInfo.principal.role.en} •{' '}
-                  {isSinhala
-                    ? schoolInfo.principal.qualifications.si
-                    : schoolInfo.principal.qualifications.en}
-                </p>
-
-                <div
-                  aria-hidden="true"
-                  className="w-16 h-0.5 rounded-full bg-gradient-to-r from-[#D6A84B]/80 via-[#D6A84B]/35 to-transparent mx-auto md:mx-0 mb-5"
-                />
-
-                <p
-                  className={`text-fg-secondary font-body text-base leading-relaxed ${
-                    isSinhala ? 'font-sinhala leading-sinhala' : ''
-                  }`}
-                >
-                  {a.leadershipDesc}
-                </p>
-              </div>
-            </div>
-          </div>
+          <PrincipalLeadershipCard />
         </div>
       </section>
 
