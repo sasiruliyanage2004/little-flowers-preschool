@@ -27,7 +27,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   const { isSinhala } = useLanguage();
 
   return (
-    <section className="bg-gradient-to-b from-canvas-alt via-canvas-alt/80 to-canvas py-16 sm:py-24 relative overflow-hidden border-b border-line">
+    <section className="bg-gradient-to-b from-canvas-alt via-canvas-alt/80 to-canvas pt-28 sm:pt-36 lg:pt-40 pb-16 sm:pb-24 relative overflow-hidden border-b border-line">
       {/* Subtle Ambient Aura & Architectural Lattice */}
       <div
         aria-hidden="true"

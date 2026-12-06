@@ -59,7 +59,7 @@ export const Navbar: React.FC = () => {
                 ? 'bg-gradient-to-b from-[#132E22]/85 via-[#1C4231]/40 to-transparent'
                 : 'bg-gradient-to-b from-black/75 via-black/35 to-transparent'
             } py-4 md:py-5 border-b-0`
-          : 'bg-canvas/95 backdrop-blur-sm py-4 md:py-5 border-b border-line'
+          : 'bg-canvas/85 backdrop-blur-md py-4 md:py-5 border-b border-line'
       }`}
     >
       {/* Season-Specific Top Ribbon */}

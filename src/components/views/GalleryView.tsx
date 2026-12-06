@@ -38,7 +38,7 @@ export function GalleryView() {
       : galleryItems.filter((item) => item.category === activeFilter);
 
   return (
-    <div className="pt-24 lg:pt-32 pb-20 bg-canvas transition-colors duration-300">
+    <div className="pb-20 bg-canvas transition-colors duration-300">
       {/* Hero Banner */}
       <PageHeroBanner badge={g.badge} title={g.heroTitle} subtitle={g.heroSubtitle}>
         <div className="flex flex-wrap items-center justify-center gap-2.5">

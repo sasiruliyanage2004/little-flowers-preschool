@@ -47,7 +47,7 @@ export function AdmissionsView() {
   const whatsappHref = admissions2027Campaign.getWhatsappUrl(language);
 
   return (
-    <div className="pt-24 lg:pt-32 pb-20 bg-canvas transition-colors duration-300">
+    <div className="pb-20 bg-canvas transition-colors duration-300">
       {/* 1. Admissions Hero Banner */}
       <PageHeroBanner badge={c.badge} title={c.headline} subtitle={c.subhead}>
         <div className="flex flex-wrap items-center justify-center gap-3">

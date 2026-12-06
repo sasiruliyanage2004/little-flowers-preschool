@@ -37,7 +37,7 @@ export function AboutView() {
   ];
 
   return (
-    <div className="pt-24 lg:pt-32 pb-20 bg-canvas transition-colors duration-300">
+    <div className="pb-20 bg-canvas transition-colors duration-300">
       {/* Hero Banner */}
       <PageHeroBanner
         badge={a.badge}
