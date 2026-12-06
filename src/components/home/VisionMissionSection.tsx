@@ -6,6 +6,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { officialStatements } from '@/data/siteContent';
 import { FlowerIcon } from '@/components/ui/FlowerDeco';
+import { ShowcaseFrame } from '@/components/ui/MotionPrimitives';
 
 export const VisionMissionSection: React.FC = () => {
   const { t, isSinhala } = useLanguage();
@@ -26,22 +27,30 @@ export const VisionMissionSection: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 mt-12">
           {/* VISION CARD */}
-          <div className="relative bg-surface rounded-4xl p-8 sm:p-10 border-2 border-line shadow-md flex flex-col justify-between group hover:border-brand-accent/60 hover:shadow-xl transition-all duration-300">
+          <ShowcaseFrame innerClassName="p-8 sm:p-10 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-6">
-                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pastel-pink text-fg text-xs sm:text-sm font-heading font-bold uppercase tracking-wider">
+                <div
+                  className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pastel-pink text-fg text-xs sm:text-sm font-bold border border-brand-secondary/35 ${
+                    isSinhala ? 'font-sinhala tracking-normal' : 'font-heading uppercase tracking-wider'
+                  }`}
+                >
                   <Eye className="w-4 h-4 text-brand-cta" />
                   <span>{t.visionMission.visionTab}</span>
                 </div>
                 <FlowerIcon size={28} color="#E9A49B" className="opacity-75 group-hover:rotate-45 transition-transform duration-500" />
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-heading font-bold text-fg mb-4">
+              <h3
+                className={`text-2xl sm:text-3xl font-bold text-fg mb-4 ${
+                  isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading'
+                }`}
+              >
                 {t.visionMission.visionTitle}
               </h3>
 
               {/* Official Sinhala Statement */}
-              <div className="p-6 rounded-2xl bg-surface-elevated border border-line shadow-inner mb-6 relative">
+              <div className="p-6 rounded-2xl bg-surface-elevated/90 border border-brand-accent/25 shadow-inner mb-6 relative">
                 <Quote className="w-8 h-8 text-brand-accent/30 absolute -top-3 -left-2" />
                 <span className="block text-[11px] uppercase tracking-wider font-bold text-brand-accent-text mb-2">
                   {t.visionMission.officialTextLabel}
@@ -63,7 +72,11 @@ export const VisionMissionSection: React.FC = () => {
             </div>
 
             <div className="pt-6 border-t border-line">
-              <h4 className="text-xs uppercase font-bold tracking-wider text-fg-muted mb-3">
+              <h4
+                className={`text-xs font-bold text-fg-muted mb-3 ${
+                  isSinhala ? 'font-sinhala tracking-normal' : 'uppercase tracking-wider'
+                }`}
+              >
                 {isSinhala ? 'ප්‍රධාන ලක්ෂණ' : 'Core Developmental Aspirations'}
               </h4>
               <ul className="space-y-2">
@@ -75,25 +88,33 @@ export const VisionMissionSection: React.FC = () => {
                 ))}
               </ul>
             </div>
-          </div>
+          </ShowcaseFrame>
 
           {/* MISSION CARD */}
-          <div className="relative bg-surface rounded-4xl p-8 sm:p-10 border-2 border-line shadow-md flex flex-col justify-between group hover:border-brand/50 hover:shadow-xl transition-all duration-300">
+          <ShowcaseFrame delay={0.1} innerClassName="p-8 sm:p-10 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-6">
-                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pastel-mint text-fg text-xs sm:text-sm font-heading font-bold uppercase tracking-wider">
+                <div
+                  className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pastel-mint text-fg text-xs sm:text-sm font-bold border border-brand/25 ${
+                    isSinhala ? 'font-sinhala tracking-normal' : 'font-heading uppercase tracking-wider'
+                  }`}
+                >
                   <Target className="w-4 h-4 text-brand" />
                   <span>{t.visionMission.missionTab}</span>
                 </div>
                 <FlowerIcon size={28} color="#8EC6A0" className="opacity-75 group-hover:rotate-45 transition-transform duration-500" />
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-heading font-bold text-fg mb-4">
+              <h3
+                className={`text-2xl sm:text-3xl font-bold text-fg mb-4 ${
+                  isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading'
+                }`}
+              >
                 {t.visionMission.missionTitle}
               </h3>
 
               {/* Official Sinhala Statement */}
-              <div className="p-6 rounded-2xl bg-surface-elevated border border-line shadow-inner mb-6 relative">
+              <div className="p-6 rounded-2xl bg-surface-elevated/90 border border-brand/25 shadow-inner mb-6 relative">
                 <Quote className="w-8 h-8 text-brand/25 absolute -top-3 -left-2" />
                 <span className="block text-[11px] uppercase tracking-wider font-bold text-brand mb-2">
                   {t.visionMission.officialTextLabel}
@@ -115,7 +136,11 @@ export const VisionMissionSection: React.FC = () => {
             </div>
 
             <div className="pt-6 border-t border-line">
-              <h4 className="text-xs uppercase font-bold tracking-wider text-fg-muted mb-3">
+              <h4
+                className={`text-xs font-bold text-fg-muted mb-3 ${
+                  isSinhala ? 'font-sinhala tracking-normal' : 'uppercase tracking-wider'
+                }`}
+              >
                 {isSinhala ? 'ක්‍රියාකාරී මෙහෙවර' : 'Actionable Pillars of Care'}
               </h4>
               <ul className="space-y-2">
@@ -127,7 +152,7 @@ export const VisionMissionSection: React.FC = () => {
                 ))}
               </ul>
             </div>
-          </div>
+          </ShowcaseFrame>
         </div>
       </div>
     </section>

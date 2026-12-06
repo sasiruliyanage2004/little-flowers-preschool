@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { TactileCard } from '@/components/ui/MotionPrimitives';
 import { developmentAreas } from '@/data/learningData';
 
 export const LearningDevelopmentSection: React.FC = () => {
@@ -51,10 +52,11 @@ export const LearningDevelopmentSection: React.FC = () => {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-12">
-          {developmentAreas.map((area) => (
-            <div
+          {developmentAreas.map((area, idx) => (
+            <TactileCard
               key={area.id}
-              className="bg-surface rounded-3xl p-6 sm:p-8 border border-line shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between group"
+              delay={idx * 0.06}
+              className="p-6 sm:p-8 flex flex-col justify-between group"
             >
               <div>
                 <div
@@ -65,11 +67,19 @@ export const LearningDevelopmentSection: React.FC = () => {
                   {iconMap[area.iconName] || <Sparkles className="w-7 h-7 text-fg" />}
                 </div>
 
-                <h3 className="font-heading font-bold text-xl text-fg mb-2 group-hover:text-brand-cta transition-colors">
+                <h3
+                  className={`font-bold text-xl text-fg mb-2 group-hover:text-brand-cta transition-colors ${
+                    isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading'
+                  }`}
+                >
                   {area.title[langKey]}
                 </h3>
 
-                <p className="text-xs uppercase font-bold tracking-wider text-fg-muted mb-4">
+                <p
+                  className={`text-xs font-bold text-fg-muted mb-4 ${
+                    isSinhala ? 'font-sinhala tracking-normal' : 'uppercase tracking-wider'
+                  }`}
+                >
                   {area.subtitle[langKey]}
                 </p>
 
@@ -88,7 +98,7 @@ export const LearningDevelopmentSection: React.FC = () => {
                   ))}
                 </ul>
               </div>
-            </div>
+            </TactileCard>
           ))}
         </div>
 

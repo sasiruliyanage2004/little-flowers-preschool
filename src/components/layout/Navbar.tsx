@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, X, Phone, HeartHandshake } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -17,6 +18,7 @@ export const Navbar: React.FC = () => {
   const pathname = usePathname();
   const { t, isSinhala } = useLanguage();
   const { activeSeason, activeCampaign } = useTheme();
+  const prefersReducedMotion = useReducedMotion();
 
   const isChristmas = activeSeason === 'christmas-2026' && activeCampaign.visibility.seasonalNavbar;
   const isNewYear = activeSeason === 'new-year-2027' && activeCampaign.visibility.seasonalNavbar;
@@ -74,43 +76,54 @@ export const Navbar: React.FC = () => {
         />
       )}
 
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-5 lg:px-6 xl:px-8">
+        <div className="flex items-center justify-between gap-1.5 sm:gap-2">
           {/* Logo */}
-          <Logo size="md" isWhite={isHeroTransparent} />
+          <div className="shrink-0">
+            <Logo size="md" isWhite={isHeroTransparent} />
+          </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5" aria-label="Primary navigation">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0" aria-label="Primary navigation">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
-                    isSinhala ? 'font-sinhala font-medium' : 'font-heading font-medium'
+                  className={`relative whitespace-nowrap py-1.5 xl:py-2 rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
+                    isSinhala
+                      ? 'font-sinhala font-medium px-2 xl:px-2.5 text-[12px] xl:text-[13px]'
+                      : 'font-heading font-medium px-2.5 xl:px-3 text-xs xl:text-sm'
                   } ${
                     isActive
-                      ? 'bg-brand-cta text-white shadow-sm font-bold'
+                      ? 'text-white font-bold'
                       : isHeroTransparent
-                      ? 'text-white/90 hover:text-white hover:bg-white/20'
+                      ? 'text-white/90 hover:text-white hover:bg-white/15'
                       : 'text-fg-secondary hover:text-fg hover:bg-surface'
                   }`}
                 >
-                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId={prefersReducedMotion ? undefined : 'navbar-active-pill'}
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-brand-cta shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
                 </Link>
               );
             })}
           </nav>
 
           {/* Desktop Actions: Language + 1-Touch Animated Theme Toggle + Call + Enquire */}
-          <div className="hidden md:flex items-center gap-2 shrink-0">
+          <div className="hidden lg:flex items-center gap-1.5 xl:gap-2 shrink-0">
             <LanguageSwitcher />
             <ThemeSwitcher variant="toggle" isHeroTransparent={isHeroTransparent} />
 
             <a
               href={`tel:${schoolInfo.contact.phone}`}
-              className={`p-2.5 rounded-full border shadow-sm transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
+              className={`p-2 xl:p-2.5 rounded-full border shadow-sm transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent shrink-0 ${
                 isHeroTransparent
                   ? 'bg-white/15 text-white hover:bg-white/25 border-white/25'
                   : 'bg-surface text-fg hover:text-brand-cta border-line'
@@ -127,23 +140,41 @@ export const Navbar: React.FC = () => {
 
             <Link
               href="/admissions"
-              className={`whitespace-nowrap inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-full bg-brand-cta hover:bg-brand-cta-hover text-white ${
-                isSinhala ? 'font-sinhala font-bold' : 'font-heading font-bold'
-              } text-xs xl:text-sm shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent`}
+              className={`whitespace-nowrap inline-flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 xl:py-2.5 rounded-full bg-brand-cta hover:bg-brand-cta-hover text-white ${
+                isSinhala
+                  ? 'font-sinhala font-bold text-[12px] xl:text-[13px]'
+                  : 'font-heading font-bold text-xs xl:text-sm'
+              } shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent`}
             >
               <HeartHandshake className="w-4 h-4 shrink-0" />
               <span>{t.nav.enquireNow}</span>
             </Link>
           </div>
 
-          {/* Mobile Bar Controls */}
-          <div className="flex items-center gap-1.5 lg:hidden shrink-0">
+          {/* Mobile & Tablet Bar Controls (Below lg / 1024px) */}
+          <div className="flex items-center gap-1 sm:gap-2 lg:hidden shrink-0">
             <LanguageSwitcher />
             <ThemeSwitcher
               variant="toggle"
               isHeroTransparent={isHeroTransparent}
-              className="md:hidden"
             />
+
+            <a
+              href={`tel:${schoolInfo.contact.phone}`}
+              className={`hidden sm:inline-flex p-2 rounded-full border shadow-sm transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
+                isHeroTransparent
+                  ? 'bg-white/15 text-white hover:bg-white/25 border-white/25'
+                  : 'bg-surface text-fg hover:text-brand-cta border-line'
+              }`}
+              aria-label="Call Little Flowers Preschool"
+              title={schoolInfo.contact.phoneDisplay}
+            >
+              <Phone
+                className={`w-4 h-4 ${
+                  isHeroTransparent ? 'text-yellow-sunshine' : 'text-brand-cta'
+                }`}
+              />
+            </a>
 
             <button
               type="button"
@@ -166,59 +197,67 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-full bg-surface border-b border-line shadow-xl p-5 sm:p-6 transition-all animate-in slide-in-from-top-2 duration-200 max-h-[85vh] overflow-y-auto">
-          <div className="flex flex-col gap-2">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
+      {/* Mobile & Tablet Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+            className="lg:hidden absolute inset-x-0 top-full z-50 bg-surface/98 backdrop-blur-xl border-b border-line shadow-xl p-5 sm:p-6 max-h-[calc(100svh-4.5rem)] overflow-y-auto"
+          >
+            <div className="flex flex-col gap-2">
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`px-4 py-3 rounded-2xl text-base min-h-[44px] flex items-center ${
+                      isSinhala ? 'font-sinhala font-semibold' : 'font-heading font-semibold'
+                    } transition-colors ${
+                      isActive
+                        ? 'bg-brand-cta text-white shadow-sm'
+                        : 'text-fg hover:bg-canvas-alt hover:text-brand-cta'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+
+              {/* Full Accessible Segmented Theme Selector on Mobile */}
+              <div className="pt-3 mt-2 border-t border-line">
+                <span className="block text-[11px] font-heading font-bold uppercase tracking-wider text-fg-muted mb-2">
+                  {isSinhala ? 'වෙබ් අඩවි තේමාව' : 'Theme Preference'}
+                </span>
+                <ThemeSwitcher variant="segmented" />
+              </div>
+
+              <div className="pt-4 mt-2 border-t border-line flex flex-col gap-3">
                 <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`px-4 py-3 rounded-2xl text-base min-h-[44px] flex items-center ${
-                    isSinhala ? 'font-sinhala font-semibold' : 'font-heading font-semibold'
-                  } transition-colors ${
-                    isActive
-                      ? 'bg-brand-cta text-white shadow-sm'
-                      : 'text-fg hover:bg-canvas-alt hover:text-brand-cta'
-                  }`}
+                  href="/admissions"
+                  className={`w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-brand-cta hover:bg-brand-cta-hover text-white ${
+                    isSinhala ? 'font-sinhala font-bold' : 'font-heading font-bold'
+                  } shadow-md min-h-[44px]`}
                 >
-                  {link.label}
+                  <HeartHandshake className="w-5 h-5" />
+                  <span>{t.nav.enquireNow}</span>
                 </Link>
-              );
-            })}
 
-            {/* Full Accessible Segmented Theme Selector on Mobile */}
-            <div className="pt-3 mt-2 border-t border-line">
-              <span className="block text-[11px] font-heading font-bold uppercase tracking-wider text-fg-muted mb-2">
-                {isSinhala ? 'වෙබ් අඩවි තේමාව' : 'Theme Preference'}
-              </span>
-              <ThemeSwitcher variant="segmented" />
+                <a
+                  href={`tel:${schoolInfo.contact.phone}`}
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-canvas-alt text-fg font-heading font-semibold border border-line shadow-sm min-h-[44px]"
+                >
+                  <Phone className="w-4 h-4 text-brand-cta" />
+                  <span>{schoolInfo.contact.phoneDisplay}</span>
+                </a>
+              </div>
             </div>
-
-            <div className="pt-4 mt-2 border-t border-line flex flex-col gap-3">
-              <Link
-                href="/admissions"
-                className={`w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-brand-cta hover:bg-brand-cta-hover text-white ${
-                  isSinhala ? 'font-sinhala font-bold' : 'font-heading font-bold'
-                } shadow-md min-h-[44px]`}
-              >
-                <HeartHandshake className="w-5 h-5" />
-                <span>{t.nav.enquireNow}</span>
-              </Link>
-
-              <a
-                href={`tel:${schoolInfo.contact.phone}`}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-canvas-alt text-fg font-heading font-semibold border border-line shadow-sm min-h-[44px]"
-              >
-                <Phone className="w-4 h-4 text-brand-cta" />
-                <span>{schoolInfo.contact.phoneDisplay}</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

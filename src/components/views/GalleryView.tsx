@@ -2,16 +2,23 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Maximize2, Play, Youtube, ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { PageHeroBanner } from '@/components/ui/PageHeroBanner';
+import {
+  BeveledMediaFrame,
+  RevealBlock,
+  ShowcaseFrame,
+} from '@/components/ui/MotionPrimitives';
 import { galleryItems } from '@/data/galleryData';
 import { Lightbox } from '@/components/ui/Lightbox';
 import { schoolInfo } from '@/data/siteContent';
-import { FlowerIcon } from '@/components/ui/FlowerDeco';
 
 export function GalleryView() {
   const { t, isSinhala } = useLanguage();
+  const prefersReducedMotion = useReducedMotion();
   const g = t.galleryPage;
   const langKey = isSinhala ? 'si' : 'en';
 
@@ -33,85 +40,83 @@ export function GalleryView() {
   return (
     <div className="pt-24 lg:pt-32 pb-20 bg-canvas transition-colors duration-300">
       {/* Hero Banner */}
-      <section className="bg-canvas-alt py-16 sm:py-24 relative overflow-hidden border-b border-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface border border-line shadow-sm text-xs sm:text-sm font-heading font-bold text-brand-accent-text uppercase tracking-wider mb-6">
-            <FlowerIcon size={16} color="currentColor" />
-            <span>{g.badge}</span>
-          </div>
-
-          <h1
-            className={`text-3xl sm:text-4xl lg:text-5xl text-fg max-w-4xl mx-auto ${
-              isSinhala
-                ? 'font-sinhala font-bold leading-sinhala'
-                : 'font-heading font-extrabold sm:text-5xl lg:text-6xl leading-tight tracking-tight'
-            }`}
-          >
-            {g.heroTitle}
-          </h1>
-
-          <p className="mt-6 text-lg sm:text-xl text-fg-secondary font-body max-w-2xl mx-auto leading-relaxed">
-            {g.heroSubtitle}
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
-            {filters.map((flt) => (
+      <PageHeroBanner badge={g.badge} title={g.heroTitle} subtitle={g.heroSubtitle}>
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          {filters.map((flt) => {
+            const isSelected = activeFilter === flt.key;
+            return (
               <button
                 key={flt.key}
                 type="button"
                 onClick={() => setActiveFilter(flt.key)}
-                className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-heading font-semibold transition-all duration-200 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
-                  activeFilter === flt.key
-                    ? 'bg-brand-cta text-white shadow-md transform scale-105'
-                    : 'bg-surface text-fg hover:bg-surface-elevated border border-line'
+                className={`relative px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
+                  isSinhala ? 'font-sinhala' : 'font-heading'
+                } ${
+                  isSelected
+                    ? 'text-white'
+                    : 'bg-surface/90 text-fg hover:bg-surface-elevated border border-line'
                 }`}
               >
-                {flt.label}
+                {isSelected && (
+                  <motion.span
+                    layoutId={prefersReducedMotion ? undefined : 'gallery-filter-pill'}
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 rounded-full bg-brand-cta shadow-md"
+                  />
+                )}
+                <span className="relative z-10">{flt.label}</span>
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
-      </section>
+      </PageHeroBanner>
 
       {/* Main Gallery Grid */}
       <section className="py-20 bg-canvas">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredItems.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setSelectedPhotoIndex(idx)}
-                aria-label={`View photo: ${item.title[langKey]}`}
-                className="group text-left relative rounded-4xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 cursor-pointer bg-surface border-4 border-surface aspect-[4/3] focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent"
-              >
-                <Image
-                  src={item.imageSrc}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
+              <RevealBlock key={item.id} delay={(idx % 6) * 0.05}>
+                <button
+                  type="button"
+                  onClick={() => setSelectedPhotoIndex(idx)}
+                  aria-label={`View photo: ${item.title[langKey]}`}
+                  className="group w-full text-left relative rounded-4xl p-[1.5px] bg-gradient-to-br from-[#E5C174]/70 via-line to-[#D6A84B]/45 shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer aspect-[4/3] focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent"
+                >
+                  <span className="block relative w-full h-full rounded-[calc(2rem-1.5px)] overflow-hidden bg-surface">
+                    <Image
+                      src={item.imageSrc}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                <div className="absolute inset-x-0 bottom-0 p-6 text-white transform translate-y-3 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-yellow-sunshine text-charcoal text-[10px] font-bold uppercase tracking-wider">
-                      {item.category}
+                    <span className="block absolute inset-x-0 bottom-0 p-6 text-white transform translate-y-3 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                      <span className="flex items-center justify-between mb-2">
+                        <span className="px-2.5 py-0.5 rounded-full bg-yellow-sunshine text-charcoal text-[10px] font-bold uppercase tracking-wider">
+                          {item.category}
+                        </span>
+                        <span className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                          <Maximize2 className="w-4 h-4" />
+                        </span>
+                      </span>
+                      <span
+                        className={`block font-bold text-lg text-white ${
+                          isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading'
+                        }`}
+                      >
+                        {item.title[langKey]}
+                      </span>
+                      <span className="block font-body text-xs text-white/85 mt-1 line-clamp-2">
+                        {item.description[langKey]}
+                      </span>
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
-                      <Maximize2 className="w-4 h-4" />
-                    </div>
-                  </div>
-                  <h3 className="font-heading font-bold text-lg text-white">
-                    {item.title[langKey]}
-                  </h3>
-                  <p className="font-body text-xs text-white/85 mt-1 line-clamp-2">
-                    {item.description[langKey]}
-                  </p>
-                </div>
-              </button>
+                  </span>
+                </button>
+              </RevealBlock>
             ))}
           </div>
         </div>
@@ -128,37 +133,47 @@ export function GalleryView() {
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
-            <div className="bg-surface rounded-4xl overflow-hidden shadow-md border border-line group">
-              <div className="relative aspect-video w-full bg-charcoal">
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster="/images/opt-preschool-activity-banner.jpg"
-                  className="w-full h-full object-cover"
-                  aria-label="Little Flowers Preschool children running and playing happily in courtyard"
+            <ShowcaseFrame innerClassName="p-0 flex flex-col justify-between" showDotGrid={false}>
+              <div>
+                <BeveledMediaFrame
+                  roundedClassName="rounded-none"
+                  innerRoundedClassName="rounded-none"
+                  innerClassName="aspect-video w-full bg-charcoal"
                 >
-                  <source src="/videos/preschool-children-running.webm" type="video/webm" />
-                  <source src="/videos/preschool-children-running.mp4" type="video/mp4" />
-                  Your browser does not support HTML5 video.
-                </video>
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster="/images/opt-preschool-activity-banner.jpg"
+                    className="w-full h-full object-cover"
+                    aria-label="Little Flowers Preschool children running and playing happily in courtyard"
+                  >
+                    <source src="/videos/preschool-children-running.webm" type="video/webm" />
+                    <source src="/videos/preschool-children-running.mp4" type="video/mp4" />
+                    Your browser does not support HTML5 video.
+                  </video>
+                </BeveledMediaFrame>
+                <div className="p-6 sm:p-8">
+                  <span className="inline-block px-3 py-1 rounded-full bg-pastel-sky text-fg text-xs font-bold uppercase tracking-wider mb-2">
+                    {isSinhala ? 'මිදුලේ සෙල්ලම්' : 'Courtyard Play'}
+                  </span>
+                  <h3
+                    className={`text-xl font-bold text-fg mb-2 ${
+                      isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading'
+                    }`}
+                  >
+                    {isSinhala ? 'සිනහවෙන් හා සතුටින් පියවර තබන දරුවන්' : 'Children Running with Joy Across the Courtyard'}
+                  </h3>
+                  <p className="font-body text-fg-secondary text-sm">
+                    {isSinhala
+                      ? 'මාකොළ ලිට්ල් ෆ්ලවර්ස් පෙර පාසලේ සුරක්ෂිත පරිසරය තුළ දරුවන් විඳින ප්‍රබෝධවත් නිදහස.'
+                      : 'Authentic preschool moments capturing happiness, freedom, and health in our sunny Makola courtyard.'}
+                  </p>
+                </div>
               </div>
-              <div className="p-6 sm:p-8">
-                <span className="inline-block px-3 py-1 rounded-full bg-pastel-sky text-fg text-xs font-bold uppercase tracking-wider mb-2">
-                  {isSinhala ? 'මිදුලේ සෙල්ලම්' : 'Courtyard Play'}
-                </span>
-                <h3 className="text-xl font-heading font-bold text-fg mb-2">
-                  {isSinhala ? 'සිනහවෙන් හා සතුටින් පියවර තබන දරුවන්' : 'Children Running with Joy Across the Courtyard'}
-                </h3>
-                <p className="font-body text-fg-secondary text-sm">
-                  {isSinhala
-                    ? 'මාකොළ ලිට්ල් ෆ්ලවර්ස් පෙර පාසලේ සුරක්ෂිත පරිසරය තුළ දරුවන් විඳින ප්‍රබෝධවත් නිදහස.'
-                    : 'Authentic preschool moments capturing happiness, freedom, and health in our sunny Makola courtyard.'}
-                </p>
-              </div>
-            </div>
+            </ShowcaseFrame>
 
-            <div className="bg-surface rounded-4xl p-8 sm:p-10 border border-line shadow-md flex flex-col justify-between">
+            <ShowcaseFrame delay={0.08} innerClassName="p-8 sm:p-10 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 rounded-2xl bg-red-600 flex items-center justify-center text-white shrink-0 shadow-md">
@@ -199,7 +214,7 @@ export function GalleryView() {
                 <span>{isSinhala ? 'නිල යූටියුබ් නාලිකාවට පිවිසෙන්න' : 'Visit Official YouTube Channel'}</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
-            </div>
+            </ShowcaseFrame>
           </div>
         </div>
       </section>

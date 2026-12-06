@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   Phone,
   MessageCircle,
@@ -19,13 +20,20 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { PageHeroBanner } from '@/components/ui/PageHeroBanner';
+import {
+  BeveledMediaFrame,
+  RevealBlock,
+  ShowcaseFrame,
+  TactileCard,
+} from '@/components/ui/MotionPrimitives';
 import { AdmissionForm } from '@/components/forms/AdmissionForm';
 import { schoolInfo, admissions2027Campaign } from '@/data/siteContent';
-import { FlowerIcon } from '@/components/ui/FlowerDeco';
 import { PosterModal } from '@/components/ui/PosterModal';
 
 export function AdmissionsView() {
   const { t, isSinhala, language } = useLanguage();
+  const prefersReducedMotion = useReducedMotion();
   const adm = t.admissionsPage;
   const c = t.admissionsCampaign;
 
@@ -41,64 +49,48 @@ export function AdmissionsView() {
   return (
     <div className="pt-24 lg:pt-32 pb-20 bg-canvas transition-colors duration-300">
       {/* 1. Admissions Hero Banner */}
-      <section className="bg-gradient-to-b from-canvas-alt via-canvas-alt/60 to-canvas py-16 sm:py-24 relative overflow-hidden border-b border-line">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-pastel-pink/40 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-pastel-yellow/35 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface border border-brand-accent/45 shadow-sm text-xs sm:text-sm font-heading font-extrabold text-brand-accent-text uppercase tracking-wider mb-6">
-            <FlowerIcon size={16} color="currentColor" />
-            <span>{c.badge}</span>
-          </div>
-
-          <h1
-            className={`text-3xl sm:text-4xl lg:text-5xl text-fg max-w-4xl mx-auto ${
-              isSinhala
-                ? 'font-sinhala font-bold leading-sinhala'
-                : 'font-heading font-extrabold sm:text-5xl lg:text-6xl leading-tight tracking-tight'
-            }`}
+      <PageHeroBanner badge={c.badge} title={c.headline} subtitle={c.subhead}>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#campaign-details"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-cta hover:bg-brand-cta-hover text-white font-heading font-bold text-sm shadow-md transition-all transform hover:scale-105 active:scale-95 min-h-[44px]"
           >
-            {c.headline}
-          </h1>
+            <span>{c.exploreCta}</span>
+            <ArrowDown className="w-4 h-4" />
+          </a>
 
-          <p className="mt-6 text-lg sm:text-xl text-fg-secondary font-body max-w-2xl mx-auto leading-relaxed">
-            {c.subhead}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#campaign-details"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-cta hover:bg-brand-cta-hover text-white font-heading font-bold text-sm shadow-md transition-all transform hover:scale-105 active:scale-95 min-h-[44px]"
-            >
-              <span>{c.exploreCta}</span>
-              <ArrowDown className="w-4 h-4" />
-            </a>
-
-            <a
-              href="#enquiry-form"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-surface hover:bg-surface-elevated text-fg border border-line font-heading font-bold text-sm shadow-sm transition-all min-h-[44px]"
-            >
-              <span>{isSinhala ? 'විමසීම් පෝරමය වෙත' : 'Online Enquiry Form'}</span>
-            </a>
-          </div>
+          <a
+            href="#enquiry-form"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-surface hover:bg-surface-elevated text-fg border border-line font-heading font-bold text-sm shadow-sm transition-all min-h-[44px]"
+          >
+            <span>{isSinhala ? 'විමසීම් පෝරමය වෙත' : 'Online Enquiry Form'}</span>
+          </a>
         </div>
-      </section>
+      </PageHeroBanner>
 
       {/* 2. Official 2027 Admissions Campaign Section & Poster Showcase */}
       <section id="campaign-details" className="py-16 sm:py-20 bg-canvas">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12 bg-surface rounded-3xl p-6 sm:p-8 border-2 border-brand-accent/50 shadow-md relative overflow-hidden">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
+          <ShowcaseFrame className="mb-12" innerClassName="p-6 sm:p-8">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-cta text-white flex items-center justify-center shrink-0 shadow-md">
                   <Gift className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-pastel-pink text-fg text-xs font-heading font-bold mb-1.5 uppercase tracking-wider">
+                  <div
+                    className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-pastel-pink text-fg text-xs font-bold mb-1.5 ${
+                      isSinhala ? 'font-sinhala tracking-normal' : 'font-heading uppercase tracking-wider'
+                    }`}
+                  >
                     <Sparkles className="w-3.5 h-3.5 text-brand-cta" />
                     <span>{c.specialOfferBadge}</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-fg">
+                  <h2
+                    className={`text-xl sm:text-2xl text-fg ${
+                      isSinhala ? 'font-sinhala font-bold leading-sinhala' : 'font-heading font-extrabold'
+                    }`}
+                  >
                     {c.specialOfferHighlight}
                   </h2>
                   <p className="mt-1 text-sm sm:text-base text-fg-secondary font-body leading-relaxed">
@@ -126,13 +118,19 @@ export function AdmissionsView() {
                 </a>
               </div>
             </div>
-          </div>
+          </ShowcaseFrame>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left: Official Original Poster Preview (Colors Preserved) */}
-            <div className="lg:col-span-5 flex flex-col items-center">
-              <div className="w-full bg-surface rounded-3xl p-3 sm:p-4 shadow-xl border border-line relative group">
-                <div className="absolute top-6 left-6 z-10">
+            <RevealBlock className="lg:col-span-5 flex flex-col items-center">
+              <BeveledMediaFrame
+                showAura
+                className="w-full"
+                roundedClassName="rounded-3xl"
+                innerRoundedClassName="rounded-[calc(1.5rem-1.5px)]"
+                innerClassName="p-3 sm:p-4"
+              >
+                <div className="absolute top-6 left-6 z-10 pointer-events-none">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-charcoal/85 backdrop-blur-md text-white text-xs font-heading font-bold shadow-md">
                     <CheckCircle2 className="w-3.5 h-3.5 text-yellow-sunshine" />
                     <span>{c.posterBadge}</span>
@@ -172,8 +170,8 @@ export function AdmissionsView() {
                     <span>{isSinhala ? 'විශාල කරන්න' : 'Enlarge'}</span>
                   </button>
                 </div>
-              </div>
-            </div>
+              </BeveledMediaFrame>
+            </RevealBlock>
 
             {/* Right: Verified Admission Information Cards */}
             <div className="lg:col-span-7 flex flex-col justify-between">
@@ -332,22 +330,27 @@ export function AdmissionsView() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mt-12">
             {adm.steps.map((step, idx) => (
-              <div
+              <TactileCard
                 key={idx}
-                className="bg-surface rounded-3xl p-6 sm:p-8 border border-line shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                delay={idx * 0.06}
+                className="p-6 sm:p-8 flex flex-col justify-between"
               >
                 <div>
                   <div className="w-12 h-12 rounded-2xl bg-pastel-pink text-fg font-heading font-extrabold text-xl flex items-center justify-center mb-6">
                     {step.step}
                   </div>
-                  <h3 className="font-heading font-bold text-xl text-fg mb-3">
+                  <h3
+                    className={`font-bold text-xl text-fg mb-3 ${
+                      isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading'
+                    }`}
+                  >
                     {step.title}
                   </h3>
                   <p className="font-body text-fg-secondary text-sm leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
-              </div>
+              </TactileCard>
             ))}
           </div>
         </div>
@@ -434,12 +437,14 @@ export function AdmissionsView() {
               return (
                 <div
                   key={idx}
-                  className="bg-surface rounded-3xl border border-line overflow-hidden shadow-sm transition-all"
+                  className="bg-surface rounded-3xl border border-line hover:border-brand-accent/40 overflow-hidden shadow-sm transition-colors"
                 >
                   <button
                     type="button"
                     onClick={() => toggleFaq(idx)}
-                    className="w-full p-6 text-left flex items-center justify-between gap-4 font-heading font-bold text-base sm:text-lg text-fg hover:text-brand-cta transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                    className={`w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-fg hover:text-brand-cta transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
+                      isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading'
+                    }`}
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
@@ -449,11 +454,21 @@ export function AdmissionsView() {
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="px-6 pb-6 pt-1 font-body text-fg-secondary text-sm sm:text-base leading-relaxed border-t border-line">
-                      <p>{faq.a}</p>
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: 'easeOut' }}
+                        className="overflow-hidden border-t border-line"
+                      >
+                        <div className="px-6 pb-6 pt-3 font-body text-fg-secondary text-sm sm:text-base leading-relaxed">
+                          <p>{faq.a}</p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}

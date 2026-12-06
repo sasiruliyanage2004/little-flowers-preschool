@@ -13,7 +13,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className = 
 
   return (
     <div
-      className={`inline-flex items-center bg-surface/90 backdrop-blur-md p-1 rounded-full border border-line shadow-sm ${className}`}
+      className={`inline-flex items-center bg-surface/90 backdrop-blur-md p-0.5 sm:p-1 rounded-full border border-line shadow-sm ${className}`}
       role="group"
       aria-label="Language selection"
     >
@@ -24,7 +24,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className = 
       <button
         type="button"
         onClick={() => setLanguage('en')}
-        className={`px-2 sm:px-2.5 py-1 text-xs font-heading font-semibold rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
+        className={`px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs font-heading font-semibold rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
           language === 'en'
             ? 'bg-brand-cta text-white shadow-sm'
             : 'text-fg-secondary hover:text-fg hover:bg-canvas-alt'
@@ -37,7 +37,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className = 
       <button
         type="button"
         onClick={() => setLanguage('si')}
-        className={`px-2 sm:px-2.5 py-1 text-xs font-sinhala font-medium rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
+        className={`px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs font-sinhala font-medium rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
           language === 'si'
             ? 'bg-brand-cta text-white shadow-sm'
             : 'text-fg-secondary hover:text-fg hover:bg-canvas-alt'

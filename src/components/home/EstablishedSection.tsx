@@ -6,6 +6,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { schoolInfo } from '@/data/siteContent';
 import { FlowerIcon } from '@/components/ui/FlowerDeco';
+import { ShowcaseFrame, TactileCard } from '@/components/ui/MotionPrimitives';
 
 export const EstablishedSection: React.FC = () => {
   const { t, isSinhala } = useLanguage();
@@ -38,9 +39,10 @@ export const EstablishedSection: React.FC = () => {
             ];
 
             return (
-              <div
+              <TactileCard
                 key={idx}
-                className="relative bg-surface rounded-3xl p-8 border border-line shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between"
+                delay={idx * 0.08}
+                className="p-8 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
@@ -54,7 +56,11 @@ export const EstablishedSection: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="font-heading font-bold text-xl text-fg mb-3">
+                  <h3
+                    className={`font-bold text-xl text-fg mb-3 ${
+                      isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading'
+                    }`}
+                  >
                     {milestone.title}
                   </h3>
 
@@ -67,14 +73,22 @@ export const EstablishedSection: React.FC = () => {
                   <MapPin className="w-3.5 h-3.5 text-brand-cta" />
                   <span>{isSinhala ? 'මාකොළ දකුණ, ශ්‍රී ලංකාව' : 'Makola South, Sri Lanka'}</span>
                 </div>
-              </div>
+              </TactileCard>
             );
           })}
         </div>
 
         {/* Trust Continuity Banner */}
-        <div className="mt-14 max-w-4xl mx-auto bg-surface-elevated rounded-3xl p-6 sm:p-8 border border-line text-center shadow-sm">
-          <p className="text-base sm:text-lg font-heading font-bold text-fg leading-relaxed inline-flex items-center justify-center gap-2 flex-wrap">
+        <ShowcaseFrame
+          className="mt-14 max-w-4xl mx-auto"
+          innerClassName="p-6 sm:p-8 text-center"
+          showDotGrid={false}
+        >
+          <p
+            className={`text-base sm:text-lg font-bold text-fg inline-flex items-center justify-center gap-2 flex-wrap ${
+              isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading leading-relaxed'
+            }`}
+          >
             <FlowerIcon size={20} color="#E9A49B" />
             <span>{t.established.trustMessage}</span>
           </p>
@@ -83,7 +97,7 @@ export const EstablishedSection: React.FC = () => {
               ? `ප්‍රධාන ආචාරිණී ${schoolInfo.principal.name.si} මියගේ (${schoolInfo.principal.qualifications.si}) සෙනෙහෙබර මගපෙන්වීම යටතේ.`
               : `Under the experienced early childhood leadership of ${schoolInfo.principal.name.en} (${schoolInfo.principal.qualifications.en}).`}
           </p>
-        </div>
+        </ShowcaseFrame>
       </div>
     </section>
   );

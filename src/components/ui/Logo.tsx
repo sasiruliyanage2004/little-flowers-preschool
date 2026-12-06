@@ -26,7 +26,7 @@ export const Logo: React.FC<LogoProps> = ({
 
   const iconSizes = {
     sm: 'w-8 h-8',
-    md: 'w-10 h-10 md:w-11 md:h-11',
+    md: 'w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11',
     lg: 'w-14 h-14 md:w-16 md:h-16',
   };
 
@@ -38,7 +38,7 @@ export const Logo: React.FC<LogoProps> = ({
 
   const textSizes = {
     sm: 'text-sm sm:text-base font-extrabold',
-    md: 'text-base sm:text-lg md:text-xl font-extrabold',
+    md: 'text-sm sm:text-lg md:text-xl font-extrabold',
     lg: 'text-2xl md:text-3xl font-extrabold',
   };
 

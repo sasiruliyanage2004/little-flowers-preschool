@@ -7,6 +7,11 @@ import { ArrowRight, Heart, Shield, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { FlowerIcon } from '@/components/ui/FlowerDeco';
+import {
+  BeveledMediaFrame,
+  RevealBlock,
+  TactileCard,
+} from '@/components/ui/MotionPrimitives';
 
 export const WelcomeSection: React.FC = () => {
   const { t, isSinhala } = useLanguage();
@@ -25,9 +30,14 @@ export const WelcomeSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Visual Collage (Authentic School Photos Untouched) */}
-          <div className="lg:col-span-5 relative order-2 lg:order-1">
+          <RevealBlock className="lg:col-span-5 relative order-2 lg:order-1">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="relative rounded-3xl sm:rounded-4xl overflow-hidden shadow-xl border-4 border-surface aspect-[4/3] bg-surface group">
+              <BeveledMediaFrame
+                showAura
+                roundedClassName="rounded-4xl"
+                innerRoundedClassName="rounded-[calc(2rem-1.5px)]"
+                innerClassName="aspect-[4/3]"
+              >
                 <Image
                   src="/images/opt-happy-learning-group.jpg"
                   alt="Little Flowers Preschool children posing playfully with cheerful smiles"
@@ -35,9 +45,14 @@ export const WelcomeSection: React.FC = () => {
                   sizes="(max-width: 768px) 100vw, 500px"
                   className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
-              </div>
+              </BeveledMediaFrame>
 
-              <div className="relative mt-4 -mr-4 sm:-mt-8 sm:ml-auto w-4/5 rounded-3xl overflow-hidden shadow-xl border-4 border-surface aspect-[16/10] bg-surface group z-10">
+              <BeveledMediaFrame
+                className="mt-4 -mr-4 sm:-mt-8 sm:ml-auto w-4/5 z-10"
+                roundedClassName="rounded-3xl"
+                innerRoundedClassName="rounded-[calc(1.5rem-1.5px)]"
+                innerClassName="aspect-[16/10]"
+              >
                 <Image
                   src="/images/opt-preschool-entrance-sign.jpg"
                   alt="Little Flowers Preschool welcoming entrance sign and garden swing"
@@ -51,13 +66,13 @@ export const WelcomeSection: React.FC = () => {
                     ? '“දිනෙන් දින දියුණු වේවා!” — අපේ පාසල් දොරටුව'
                     : '“May It Flourish Day by Day” — School Entrance'}
                 </div>
-              </div>
+              </BeveledMediaFrame>
 
-              <div className="absolute -top-4 -left-4 z-20">
+              <div className="absolute -top-4 -left-4 z-20 pointer-events-none">
                 <FlowerIcon size={36} color="#E9A49B" />
               </div>
             </div>
-          </div>
+          </RevealBlock>
 
           {/* Right Content */}
           <div className="lg:col-span-7 flex flex-col items-start order-1 lg:order-2">
@@ -77,18 +92,23 @@ export const WelcomeSection: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 w-full">
               {t.welcome.keyPillars.map((pillar, idx) => (
-                <div
+                <TactileCard
                   key={idx}
-                  className="bg-surface rounded-2xl p-4 sm:p-5 border border-line shadow-sm"
+                  delay={idx * 0.07}
+                  className="rounded-2xl p-4 sm:p-5"
                 >
                   <div className="mb-3">{pillarIcons[idx]}</div>
-                  <h4 className="font-heading font-bold text-sm sm:text-base text-fg mb-1">
+                  <h4
+                    className={`font-bold text-sm sm:text-base text-fg mb-1 ${
+                      isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading'
+                    }`}
+                  >
                     {pillar.title}
                   </h4>
                   <p className="text-xs text-fg-muted leading-relaxed">
                     {pillar.desc}
                   </p>
-                </div>
+                </TactileCard>
               ))}
             </div>
 

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Palette, Music, Sparkles, BookOpen, Sun, Smile } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { TactileCard } from '@/components/ui/MotionPrimitives';
 import { playActivities } from '@/data/learningData';
 
 export const LearningPlaySection: React.FC = () => {
@@ -34,10 +35,11 @@ export const LearningPlaySection: React.FC = () => {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-12">
-          {playActivities.map((act) => (
-            <div
+          {playActivities.map((act, idx) => (
+            <TactileCard
               key={act.id}
-              className="group bg-surface rounded-3xl overflow-hidden border border-line shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+              delay={idx * 0.06}
+              className="group flex flex-col justify-between"
             >
               {act.image ? (
                 <div className="relative h-48 w-full overflow-hidden bg-canvas-alt">
@@ -62,14 +64,18 @@ export const LearningPlaySection: React.FC = () => {
               )}
 
               <div className="p-6">
-                <h3 className="font-heading font-bold text-xl text-fg mb-2 group-hover:text-brand-cta transition-colors">
+                <h3
+                  className={`font-bold text-xl text-fg mb-2 group-hover:text-brand-cta transition-colors ${
+                    isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading'
+                  }`}
+                >
                   {act.title[langKey]}
                 </h3>
                 <p className="font-body text-fg-secondary text-sm leading-relaxed">
                   {act.description[langKey]}
                 </p>
               </div>
-            </div>
+            </TactileCard>
           ))}
         </div>
       </div>

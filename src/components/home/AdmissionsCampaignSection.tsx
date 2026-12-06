@@ -23,6 +23,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { admissions2027Campaign } from '@/data/siteContent';
 import { FlowerIcon, DaisyIcon } from '@/components/ui/FlowerDeco';
 import { PosterModal } from '@/components/ui/PosterModal';
+import { BeveledMediaFrame, ShowcaseFrame } from '@/components/ui/MotionPrimitives';
 import { GoldStarSvg } from '@/components/christmas/ChristmasIllustrations';
 import { PastelButterflySvg } from '@/components/christmas/NewYearIllustrations';
 
@@ -103,22 +104,18 @@ export const AdmissionsCampaignSection: React.FC = () => {
           </div>
 
           {/* 2. Special Admission Fee Promotion Banner */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="mb-12 rounded-3xl p-6 sm:p-8 border-2 border-brand-accent/50 bg-surface shadow-md relative overflow-hidden transition-colors"
-          >
-            <div className="absolute -right-6 -bottom-6 w-40 h-40 bg-brand-accent/15 rounded-full blur-xl pointer-events-none" />
-
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
+          <ShowcaseFrame className="mb-12" innerClassName="p-6 sm:p-8" delay={0.1}>
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-cta text-white flex items-center justify-center shrink-0 shadow-md">
                   <Gift className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-pastel-pink text-fg text-xs font-heading font-bold mb-1.5 uppercase tracking-wider">
+                  <div
+                    className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-pastel-pink text-fg text-xs font-bold mb-1.5 ${
+                      isSinhala ? 'font-sinhala tracking-normal' : 'font-heading uppercase tracking-wider'
+                    }`}
+                  >
                     <Sparkles className="w-3.5 h-3.5 text-brand-cta" />
                     <span>{c.specialOfferBadge}</span>
                   </div>
@@ -156,7 +153,7 @@ export const AdmissionsCampaignSection: React.FC = () => {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </ShowcaseFrame>
 
           {/* 3. Authentic Poster Preview + Verified Admission Details */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -168,8 +165,14 @@ export const AdmissionsCampaignSection: React.FC = () => {
               transition={{ duration: 0.6 }}
               className="lg:col-span-5 flex flex-col items-center"
             >
-              <div className="w-full bg-surface rounded-3xl p-3 sm:p-4 shadow-xl border border-line relative group">
-                <div className="absolute top-6 left-6 z-10">
+              <BeveledMediaFrame
+                showAura
+                className="w-full"
+                roundedClassName="rounded-3xl"
+                innerRoundedClassName="rounded-[calc(1.5rem-1.5px)]"
+                innerClassName="p-3 sm:p-4"
+              >
+                <div className="absolute top-6 left-6 z-10 pointer-events-none">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-charcoal/85 backdrop-blur-md text-white text-xs font-heading font-bold shadow-md">
                     <CheckCircle2 className="w-3.5 h-3.5 text-yellow-sunshine" />
                     <span>{c.posterBadge}</span>
@@ -209,7 +212,7 @@ export const AdmissionsCampaignSection: React.FC = () => {
                     <span>{isSinhala ? 'විශාල කරන්න' : 'Enlarge'}</span>
                   </button>
                 </div>
-              </div>
+              </BeveledMediaFrame>
             </motion.div>
 
             {/* Right: Verified Information Cards */}

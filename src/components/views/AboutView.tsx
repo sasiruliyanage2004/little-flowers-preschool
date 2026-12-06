@@ -15,8 +15,13 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { PageHeroBanner } from '@/components/ui/PageHeroBanner';
+import {
+  BeveledMediaFrame,
+  RevealBlock,
+  TactileCard,
+} from '@/components/ui/MotionPrimitives';
 import { PrincipalLeadershipCard } from '@/components/views/PrincipalLeadershipCard';
-import { FlowerIcon } from '@/components/ui/FlowerDeco';
 
 export function AboutView() {
   const { t, isSinhala } = useLanguage();
@@ -34,28 +39,11 @@ export function AboutView() {
   return (
     <div className="pt-24 lg:pt-32 pb-20 bg-canvas transition-colors duration-300">
       {/* Hero Banner */}
-      <section className="bg-canvas-alt py-16 sm:py-24 relative overflow-hidden border-b border-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface border border-line shadow-sm text-xs sm:text-sm font-heading font-bold text-brand-accent-text uppercase tracking-wider mb-6">
-            <FlowerIcon size={16} color="currentColor" />
-            <span>{a.badge}</span>
-          </div>
-
-          <h1
-            className={`text-3xl sm:text-4xl lg:text-5xl text-fg max-w-4xl mx-auto ${
-              isSinhala
-                ? 'font-sinhala font-bold leading-sinhala'
-                : 'font-heading font-extrabold sm:text-5xl lg:text-6xl leading-tight tracking-tight'
-            }`}
-          >
-            {a.heroTitle}
-          </h1>
-
-          <p className="mt-6 text-lg sm:text-xl text-fg-secondary font-body max-w-2xl mx-auto leading-relaxed">
-            {a.heroSubtitle}
-          </p>
-        </div>
-      </section>
+      <PageHeroBanner
+        badge={a.badge}
+        title={a.heroTitle}
+        subtitle={a.heroSubtitle}
+      />
 
       {/* Story & Heritage Section */}
       <section className="py-20 bg-canvas">
@@ -76,37 +64,50 @@ export function AboutView() {
               </div>
 
               <div className="mt-8 grid grid-cols-2 gap-4">
-                <div className="p-5 rounded-2xl bg-surface border border-line shadow-sm">
+                <TactileCard className="p-5 rounded-2xl">
                   <div className="flex items-center gap-2 text-brand-cta font-heading font-bold text-2xl sm:text-3xl mb-1">
                     <Calendar className="w-6 h-6" />
                     <span>2010</span>
                   </div>
-                  <span className="text-xs uppercase font-bold tracking-wider text-fg-muted">
+                  <span
+                    className={`text-xs font-bold text-fg-muted block ${
+                      isSinhala ? 'font-sinhala tracking-normal' : 'uppercase tracking-wider'
+                    }`}
+                  >
                     {isSinhala ? 'ආරම්භක වසර' : 'Established Year'}
                   </span>
                   <p className="text-xs text-fg-secondary mt-1">
                     {isSinhala ? 'මාකොළ දකුණේ පිහිටි' : 'Founded in Makola South'}
                   </p>
-                </div>
+                </TactileCard>
 
-                <div className="p-5 rounded-2xl bg-surface border border-line shadow-sm">
+                <TactileCard delay={0.07} className="p-5 rounded-2xl">
                   <div className="flex items-center gap-2 text-brand-accent-text font-heading font-bold text-2xl sm:text-3xl mb-1">
                     <Sparkles className="w-6 h-6" />
                     <span>14+ {isSinhala ? 'වසරක්' : 'Years'}</span>
                   </div>
-                  <span className="text-xs uppercase font-bold tracking-wider text-fg-muted">
+                  <span
+                    className={`text-xs font-bold text-fg-muted block ${
+                      isSinhala ? 'font-sinhala tracking-normal' : 'uppercase tracking-wider'
+                    }`}
+                  >
                     {isSinhala ? 'අඛණ්ඩ කැපවීම' : 'Continuous Dedication'}
                   </span>
                   <p className="text-xs text-fg-secondary mt-1">
                     {isSinhala ? 'දෙමාපිය විශ්වාසය' : 'Parental Trust & Heritage'}
                   </p>
-                </div>
+                </TactileCard>
               </div>
             </div>
 
             {/* Authentic School Photograph */}
-            <div className="lg:col-span-5">
-              <div className="relative rounded-4xl overflow-hidden shadow-2xl border-8 border-surface bg-surface aspect-[4/3] group">
+            <RevealBlock className="lg:col-span-5">
+              <BeveledMediaFrame
+                showAura
+                roundedClassName="rounded-4xl"
+                innerRoundedClassName="rounded-[calc(2rem-1.5px)]"
+                innerClassName="aspect-[4/3]"
+              >
                 <div className="absolute top-4 left-4 z-10 w-14 h-14 rounded-full overflow-hidden shadow-xl ring-2 ring-white/90 bg-[#C3986B]">
                   <Image
                     src="/images/little-flowers-logo-badge.png"
@@ -132,8 +133,8 @@ export function AboutView() {
                     {isSinhala ? 'ආදරය, විනය සහ සතුට කැටිවූ දරුවන්' : 'Nurtured with love, joy and gentle guidance'}
                   </p>
                 </div>
-              </div>
-            </div>
+              </BeveledMediaFrame>
+            </RevealBlock>
           </div>
         </div>
       </section>
@@ -172,20 +173,21 @@ export function AboutView() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-12">
             {a.values.map((v, idx) => (
-              <div
-                key={idx}
-                className="bg-surface rounded-3xl p-6 sm:p-8 border border-line shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
-              >
+              <TactileCard key={idx} delay={idx * 0.06} className="p-6 sm:p-8">
                 <div className="p-3 rounded-2xl bg-surface-elevated border border-line w-fit mb-4">
                   {valueIcons[idx]}
                 </div>
-                <h4 className="font-heading font-bold text-lg sm:text-xl text-fg mb-2">
+                <h4
+                  className={`font-bold text-lg sm:text-xl text-fg mb-2 ${
+                    isSinhala ? 'font-sinhala leading-sinhala' : 'font-heading'
+                  }`}
+                >
                   {v.title}
                 </h4>
                 <p className="font-body text-fg-secondary text-sm leading-relaxed">
                   {v.desc}
                 </p>
-              </div>
+              </TactileCard>
             ))}
           </div>
         </div>
@@ -220,8 +222,13 @@ export function AboutView() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="relative rounded-4xl overflow-hidden shadow-2xl border-8 border-surface bg-surface aspect-[4/3] group">
+            <RevealBlock className="lg:col-span-6">
+              <BeveledMediaFrame
+                showAura
+                roundedClassName="rounded-4xl"
+                innerRoundedClassName="rounded-[calc(2rem-1.5px)]"
+                innerClassName="aspect-[4/3]"
+              >
                 <Image
                   src="/images/opt-preschool-entrance-sign.jpg"
                   alt="Little Flowers Preschool garden playground and entrance in Makola"
@@ -229,8 +236,8 @@ export function AboutView() {
                   sizes="(max-width: 1024px) 100vw, 600px"
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-              </div>
-            </div>
+              </BeveledMediaFrame>
+            </RevealBlock>
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { FlowerIcon } from './FlowerDeco';
+import { RevealBlock } from './MotionPrimitives';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface SectionHeaderProps {
@@ -38,15 +39,19 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   };
 
   return (
-    <div className={`flex flex-col max-w-3xl mb-12 md:mb-16 ${alignStyles[align]} ${className}`}>
+    <RevealBlock y={16} className={`flex flex-col max-w-3xl mb-12 md:mb-16 ${alignStyles[align]} ${className}`}>
       {badge && (
         <div
-          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs md:text-sm border mb-4 backdrop-blur-sm ${
+          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs md:text-sm border mb-4 backdrop-blur-sm shadow-sm ${
             isSinhala
               ? 'font-sinhala font-bold tracking-normal'
               : 'font-heading font-bold uppercase tracking-wider'
           } ${badgeColors[badgeColor]}`}
         >
+          <span
+            aria-hidden="true"
+            className="w-1.5 h-1.5 rounded-full bg-brand-accent shadow-[0_0_6px_rgb(var(--brand-accent))]"
+          />
           <FlowerIcon size={16} color="currentColor" />
           <span>{badge}</span>
         </div>
@@ -69,6 +74,6 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           {subtitle}
         </p>
       )}
-    </div>
+    </RevealBlock>
   );
 };
