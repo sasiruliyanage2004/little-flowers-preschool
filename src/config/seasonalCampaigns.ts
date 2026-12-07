@@ -223,7 +223,7 @@ export const seasonalCampaigns: SeasonalCampaignConfig[] = [
     },
     visibility: {
       heroTransformation: true,
-      seasonalSection: true,
+      seasonalSection: false,
       seasonalNavbar: true,
       seasonalFooter: true,
       admissionsHarmony: true,
@@ -313,7 +313,7 @@ export const seasonalCampaigns: SeasonalCampaignConfig[] = [
     },
     visibility: {
       heroTransformation: true,
-      seasonalSection: true,
+      seasonalSection: false,
       seasonalNavbar: true,
       seasonalFooter: true,
       admissionsHarmony: true,

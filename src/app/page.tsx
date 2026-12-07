@@ -1,6 +1,5 @@
 import { HeroSection } from '@/components/home/HeroSection';
 import { AdmissionsCampaignSection } from '@/components/home/AdmissionsCampaignSection';
-import { ChristmasWonderlandSection } from '@/components/christmas/ChristmasWonderlandSection';
 import { EstablishedSection } from '@/components/home/EstablishedSection';
 import { WelcomeSection } from '@/components/home/WelcomeSection';
 import { VisionMissionSection } from '@/components/home/VisionMissionSection';
@@ -15,7 +14,6 @@ export default function HomePage() {
     <>
       <HeroSection />
       <AdmissionsCampaignSection />
-      <ChristmasWonderlandSection />
       <EstablishedSection />
       <WelcomeSection />
       <VisionMissionSection />

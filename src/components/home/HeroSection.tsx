@@ -68,11 +68,8 @@ export const HeroSection: React.FC = () => {
     }
   };
 
-  const primaryActionTarget = isChristmas
-    ? 'christmas-wonderland'
-    : isNewYear
-    ? 'new-year-wonderland'
-    : 'admissions-2027';
+  const primaryActionTarget =
+    isChristmas || isNewYear ? 'gallery-preview' : 'admissions-2027';
 
   return (
     <section

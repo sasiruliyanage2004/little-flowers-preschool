@@ -18,7 +18,10 @@ export const GalleryPreviewSection: React.FC = () => {
   const previewItems = galleryItems.slice(0, 4);
 
   return (
-    <section className="py-20 lg:py-28 bg-canvas-alt relative overflow-hidden transition-colors duration-300">
+    <section
+      id="gallery-preview"
+      className="py-20 lg:py-28 bg-canvas-alt relative overflow-hidden transition-colors duration-300"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
           badge={t.galleryPreview.badge}
