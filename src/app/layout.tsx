@@ -8,6 +8,7 @@ import { Footer } from '@/components/layout/Footer';
 import { SeasonalOverlayEffect } from '@/components/christmas/SnowfallEffect';
 import { DevThemePreviewBar } from '@/components/dev/DevThemePreviewBar';
 import {
+  DEFAULT_THEME_PREFERENCE,
   resolveActiveCampaign,
   seasonalCampaigns,
   THEME_PREFERENCE_STORAGE_KEY,
@@ -120,7 +121,7 @@ const THEME_BOOTSTRAP_SCRIPT = `
 (function() {
   try {
     var raw = localStorage.getItem('${THEME_PREFERENCE_STORAGE_KEY}');
-    var pref = (raw === 'light' || raw === 'dark' || raw === 'system') ? raw : 'system';
+    var pref = (raw === 'light' || raw === 'dark' || raw === 'system') ? raw : '${DEFAULT_THEME_PREFERENCE}';
     var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     var mode = pref === 'dark' ? 'dark' : (pref === 'light' ? 'light' : (sysDark ? 'dark' : 'light'));
     var root = document.documentElement;
@@ -183,10 +184,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme-mode="light"
+      data-theme-mode="dark"
       data-season={ssrCampaign.id}
       suppressHydrationWarning
-      className={`${outfit.variable} ${nunito.variable} ${notoSinhala.variable}`}
+      className={`dark ${outfit.variable} ${nunito.variable} ${notoSinhala.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />

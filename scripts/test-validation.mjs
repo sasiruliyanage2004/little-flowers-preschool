@@ -109,12 +109,13 @@ for (const date of ['2026-11-30', '2026-12-15', '2027-01-15', '2027-02-01']) {
 assert.strictEqual(resolveAppearanceMode('system', true), 'dark');
 assert.strictEqual(resolveAppearanceMode('system', false), 'light');
 
-// TEST 10: Saved preference persistence & safety against seasonal ID pollution
+// TEST 10: Saved preference persistence, default Dark fallback, & safety against seasonal ID pollution
 assert.strictEqual(parseSavedThemePreference('dark'), 'dark');
 assert.strictEqual(parseSavedThemePreference('light'), 'light');
 assert.strictEqual(parseSavedThemePreference('system'), 'system');
-assert.strictEqual(parseSavedThemePreference('christmas-2026'), 'system');
-assert.strictEqual(parseSavedThemePreference(null), 'system');
+assert.strictEqual(parseSavedThemePreference('christmas-2026'), 'dark');
+assert.strictEqual(parseSavedThemePreference(null), 'dark');
+assert.strictEqual(resolveAppearanceMode(parseSavedThemePreference(null), false), 'dark');
 
 // TEST 11: Mobile particle reduction & Light/Dark completeness across all themes
 for (const camp of [DEFAULT_BRAND_CAMPAIGN, ...seasonalCampaigns]) {

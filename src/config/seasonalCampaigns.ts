@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 export const BUSINESS_TIMEZONE = 'Asia/Colombo';
 export const THEME_PREFERENCE_STORAGE_KEY = 'lf_theme_preference';
+export const DEFAULT_THEME_PREFERENCE: ThemePreference = 'dark';
 
 export type ThemePreference = 'light' | 'dark' | 'system';
 export type ResolvedThemeMode = 'light' | 'dark';
@@ -596,13 +597,13 @@ export function resolveAppearanceMode(
 
 /**
  * Safely parses stored theme preference from localStorage.
- * Rejects any corrupt values or seasonal campaign IDs so permanent theme preference stays clean.
+ * Defaults first-time visitors and corrupt values to Dark Mode ('dark').
  */
 export function parseSavedThemePreference(raw: unknown): ThemePreference {
   if (raw === 'light' || raw === 'dark' || raw === 'system') {
     return raw;
   }
-  return 'system';
+  return DEFAULT_THEME_PREFERENCE;
 }
 
 /**

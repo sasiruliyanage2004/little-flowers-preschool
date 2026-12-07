@@ -6,6 +6,7 @@ import {
   ResolvedThemeMode,
   SeasonId,
   SeasonalCampaignConfig,
+  DEFAULT_THEME_PREFERENCE,
   THEME_PREFERENCE_STORAGE_KEY,
   parseSavedThemePreference,
   resolveAppearanceMode,
@@ -49,8 +50,8 @@ function applyDomThemeAttributes(mode: ResolvedThemeMode, seasonId: SeasonId) {
 }
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [preference, setPreferenceState] = useState<ThemePreference>('system');
-  const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(false);
+  const [preference, setPreferenceState] = useState<ThemePreference>(DEFAULT_THEME_PREFERENCE);
+  const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(true);
   const [liveCampaign, setLiveCampaign] = useState<SeasonalCampaignConfig>(() =>
     resolveActiveCampaign()
   );
@@ -61,12 +62,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // 1. Hydrate user theme preference safely from localStorage & listen for OS system changes
   useEffect(() => {
-    let savedPref: ThemePreference = 'system';
+    let savedPref: ThemePreference = DEFAULT_THEME_PREFERENCE;
     try {
       const raw = localStorage.getItem(THEME_PREFERENCE_STORAGE_KEY);
       savedPref = parseSavedThemePreference(raw);
     } catch {
-      savedPref = 'system';
+      savedPref = DEFAULT_THEME_PREFERENCE;
     }
     setPreferenceState(savedPref);
 

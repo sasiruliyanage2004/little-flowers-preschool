@@ -49,7 +49,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
     },
   ];
 
-  const activeOption = options.find((opt) => opt.id === preference) || options[2];
+  const activeOption = options.find((opt) => opt.id === preference) || options[1];
 
   useEffect(() => {
     if (variant !== 'dropdown' || !isOpen) return;
